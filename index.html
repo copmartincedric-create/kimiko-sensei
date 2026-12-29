@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2E6F56" />
+  <title>KIMIKO SENSEI — Grammaire JLPT N5 &amp; N4</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            washi: '#faf8f3',
+            paper: '#ffffff',
+            hairline: '#e6dfd3',
+            ink: '#1f2421',
+            muted: '#666f69',
+            accent: 'var(--accent)',
+            accentHover: 'var(--accent-hover)',
+            accentSoft: 'var(--accent-soft)',
+            vermilion: '#c84b31',
+            vermilionSoft: '#fbece8',
+            amber: '#b87a1f',
+            amberSoft: '#fbf3e4',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            jp: ['"Noto Sans JP"', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --accent: #2E6F56;
+      --accent-hover: #245744;
+      --accent-soft: rgba(46, 111, 86, 0.12);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      background-color: #faf8f3;
+      color: #1f2421;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ruby rt {
+      font-size: 0.62em;
+      color: #666f69;
+      font-weight: 500;
+    }
+    .hide-furigana ruby rt {
+      display: none;
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: #ffffff;
+      transition: background-color 0.16s ease, transform 0.1s ease;
+    }
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+    }
+    .btn-accent:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeUp 0.18s ease-out;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .palette-drawer {
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .drawer-closed {
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="min-h-dvh flex flex-col bg-washi text-ink">
+
+  <!-- ===================================================================== -->
+  <!-- EN-TÊTE PLEINE LARGEUR (STICKY)                                      -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-washi/95 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 relative">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-accent text-white flex items-center justify-center font-jp font-bold text-lg shadow-sm shrink-0">
+          き
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-lg font-extrabold tracking-tight text-ink truncate">KIMIKO SENSEI</h1>
+            <span class="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold bg-accentSoft text-accent">JLPT N5 &amp; N4</span>
+          </div>
+          <p class="text-[11px] text-muted truncate">Grammaire active • Examens variés • Objectif Juillet</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="global-furigana-btn" type="button" onclick="toggleGlobalFurigana()" class="hidden sm:inline-flex px-3 py-2 rounded-xl bg-paper border border-hairline text-xs font-semibold hover:bg-accentSoft transition">
+          Furigana : ON
+        </button>
+
+        <button id="btn-palette" type="button" onclick="togglePaletteDrawer()" aria-label="Personnaliser la couleur des boutons" class="px-2.5 sm:px-3 py-2 rounded-xl bg-paper border border-hairline text-xs font-semibold hover:bg-accentSoft flex items-center gap-1.5 transition">
+          <span class="w-3.5 h-3.5 rounded-full bg-accent border border-black/15"></span>
+          <span class="hidden sm:inline">Couleur</span>
+        </button>
+
+        <button type="button" onclick="switchTab('calendar')" class="px-2.5 sm:px-3 py-2 rounded-xl bg-accentSoft text-accent text-xs font-bold hover:opacity-90 transition">
+          J-<span id="header-countdown">186</span>
+        </button>
+      </div>
+
+      <!-- Tiroir Palette -->
+      <div id="palette-drawer" class="palette-drawer drawer-closed absolute top-[68px] right-4 sm:right-6 w-[min(340px,calc(100vw-2rem))] bg-paper rounded-2xl p-4 border border-hairline shadow-xl z-50 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-xs font-bold text-ink">Couleur des boutons</p>
+            <p class="text-[11px] text-muted">Sauvegardée automatiquement</p>
+          </div>
+          <button type="button" onclick="togglePaletteDrawer()" class="w-7 h-7 rounded-lg hover:bg-washi text-muted hover:text-ink text-lg leading-none">&times;</button>
+        </div>
+        <div id="preset-colors" class="grid grid-cols-5 gap-2"></div>
+        <div class="flex items-center justify-between pt-2.5 border-t border-hairline">
+          <label for="custom-color-input" class="text-xs font-semibold text-ink">Couleur libre</label>
+          <div class="flex items-center gap-2">
+            <span id="current-hex-label" class="text-[11px] font-mono text-muted">#2E6F56</span>
+            <input type="color" id="custom-color-input" value="#2E6F56" oninput="applyAccentColor(this.value)" class="w-8 h-8 rounded-lg border border-hairline cursor-pointer bg-transparent p-0.5" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Desktop / Tablette -->
+    <div class="hidden md:block border-t border-hairline/70 bg-washi/90">
+      <nav class="max-w-6xl mx-auto px-6 flex items-center gap-1.5 py-1.5">
+        <button data-tab="home" onclick="switchTab('home')" class="nav-btn px-4 py-2 rounded-xl text-xs font-semibold transition">Accueil</button>
+        <button data-tab="lessons" onclick="switchTab('lessons')" class="nav-btn px-4 py-2 rounded-xl text-xs font-semibold transition">Leçons (N5 / N4)</button>
+        <button data-tab="exam" onclick="switchTab('exam')" class="nav-btn px-4 py-2 rounded-xl text-xs font-semibold transition">Examen</button>
+        <button data-tab="calendar" onclick="switchTab('calendar')" class="nav-btn px-4 py-2 rounded-xl text-xs font-semibold transition">Calendrier</button>
+        <button data-tab="stats" onclick="switchTab('stats')" class="nav-btn px-4 py-2 rounded-xl text-xs font-semibold transition">Stats</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast discret -->
+  <div id="toast-banner" class="hidden fixed bottom-20 md:bottom-6 right-4 z-50 max-w-sm bg-ink text-white text-xs font-medium px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toast-text">Action effectuée</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENU PRINCIPAL PLEINE LARGEUR                                      -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-5 pb-24 md:pb-10 space-y-6">
+
+    <!-- =================================================================== -->
+    <!-- ONGLET 1 : ACCUEIL                                                  -->
+    <!-- =================================================================== -->
+    <section id="tab-home" class="tab-panel active space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 bg-paper rounded-3xl p-5 sm:p-6 border border-hairline shadow-sm flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-accentSoft text-accent">Session recommandée</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amberSoft text-amber">Objectif Juillet : J-<span id="home-countdown">186</span></span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-ink">Maîtrise la grammaire JLPT N5 &amp; N4 avec correction par couches</h2>
+            <p class="text-sm text-muted leading-relaxed">
+              Chaque leçon combine <strong>4 formats variés</strong> (QCM contextualisé, complétion ciblée, transformation, écriture active FR → JP). Les indices restent <strong>masqués par défaut</strong> et chaque session se termine par un <strong>écran de bilan complet</strong>.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" onclick="startRecommendedLesson()" class="btn-accent px-5 py-3 rounded-2xl text-sm font-semibold shadow-sm active:scale-[0.98]">
+              Commencer la session recommandée
+            </button>
+            <button type="button" onclick="switchTab('exam')" class="px-4 py-3 rounded-2xl text-sm font-semibold bg-washi border border-hairline text-ink hover:bg-accentSoft transition">
+              Examen aléatoire
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-paper rounded-3xl p-5 sm:p-6 border border-hairline shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-ink">Progression globale</h3>
+            <span class="text-xs font-semibold text-muted">Seuil ≥ 80%</span>
+          </div>
+          <div class="space-y-3">
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span>JLPT N5 (<span id="home-n5-solid">0</span>/6 validées)</span>
+                <span id="home-n5-pct" class="text-accent">0%</span>
+              </div>
+              <div class="h-2.5 rounded-full bg-washi overflow-hidden border border-hairline">
+                <div id="home-n5-bar" class="h-full bg-accent transition-all duration-300" style="width:0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span>JLPT N4 (<span id="home-n4-solid">0</span>/6 validées)</span>
+                <span id="home-n4-pct" class="text-amber">0%</span>
+              </div>
+              <div class="h-2.5 rounded-full bg-washi overflow-hidden border border-hairline">
+                <div id="home-n4-bar" class="h-full bg-amber transition-all duration-300" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" onclick="openFlashErrorReview()" class="w-full py-2.5 px-3 rounded-2xl bg-vermilionSoft text-vermilion border border-vermilion/20 text-xs font-bold hover:opacity-95 transition">
+            Rattrapage flash erreurs (<span id="home-error-count">0</span>)
+          </button>
+
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" onclick="exportBackupJson()" class="py-2 px-3 rounded-xl bg-washi border border-hairline text-xs font-semibold hover:bg-accentSoft transition">
+              Exporter JSON
+            </button>
+            <label class="py-2 px-3 rounded-xl bg-washi border border-hairline text-xs font-semibold hover:bg-accentSoft transition text-center cursor-pointer">
+              Importer JSON
+              <input type="file" accept=".json,application/json" onchange="importBackupJson(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini stats -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-paper rounded-2xl p-4 border border-hairline shadow-sm">
+          <p class="text-[11px] font-semibold text-muted">Exercices validés</p>
+          <p id="home-stat-done" class="text-2xl font-extrabold text-ink mt-1">0</p>
+        </div>
+        <div class="bg-paper rounded-2xl p-4 border border-hairline shadow-sm">
+          <p class="text-[11px] font-semibold text-muted">Écritures valides</p>
+          <p id="home-stat-writing" class="text-2xl font-extrabold text-accent mt-1">0</p>
+        </div>
+        <div class="bg-paper rounded-2xl p-4 border border-hairline shadow-sm">
+          <p class="text-[11px] font-semibold text-muted">Examens terminés</p>
+          <p id="home-stat-exams" class="text-2xl font-extrabold text-ink mt-1">0</p>
+        </div>
+        <div class="bg-paper rounded-2xl p-4 border border-hairline shadow-sm">
+          <p class="text-[11px] font-semibold text-muted">Moyenne examens</p>
+          <p id="home-stat-avg" class="text-2xl font-extrabold text-amber mt-1">—</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ONGLET 2 : LEÇONS (N5 / N4 + PRATIQUE + SUMMARY)                    -->
+    <!-- =================================================================== -->
+    <section id="tab-lessons" class="tab-panel space-y-5">
+
+      <!-- Vue A : Liste des leçons -->
+      <div id="lessons-list-view" class="space-y-5">
+        <div class="bg-paper rounded-3xl p-5 sm:p-6 border border-hairline shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-accent">Programme JLPT</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-ink mt-0.5">Leçons &amp; exercices N5 / N4</h2>
+            <p class="text-sm text-muted mt-1">
+              Statuts : <strong>En cours</strong> (&lt;60%), <strong>Fragile</strong> (60–79% ou erreur grammaire), <strong>Maîtrisée</strong> (≥80%), <strong>Solide</strong> (≥90% sans indice).
+            </p>
+          </div>
+          <div class="inline-flex p-1 rounded-2xl bg-washi border border-hairline shrink-0">
+            <button id="level-btn-N5" type="button" onclick="setLessonLevel('N5')" class="px-4 py-2 rounded-xl text-xs font-bold transition">JLPT N5 (<span id="tab-n5-pct">0%</span>)</button>
+            <button id="level-btn-N4" type="button" onclick="setLessonLevel('N4')" class="px-4 py-2 rounded-xl text-xs font-bold transition">JLPT N4 (<span id="tab-n4-pct">0%</span>)</button>
+          </div>
+        </div>
+        <div id="level-summary-card" class="bg-paper rounded-3xl p-5 border border-hairline shadow-sm space-y-3"></div>
+        <div id="lessons-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Vue B : Session d'exercices (state === 'playing') -->
+      <div id="lesson-playing-view" class="hidden space-y-4">
+        <div class="bg-paper rounded-3xl p-4 sm:p-5 border border-hairline shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="returnToLessonsList()" class="px-3 py-2 rounded-xl bg-washi border border-hairline text-xs font-bold hover:bg-accentSoft">← Leçons</button>
+            <div>
+              <p id="lp-meta" class="text-[11px] font-bold text-accent uppercase"></p>
+              <h3 id="lp-title" class="text-base font-extrabold text-ink"></h3>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="lp-progress-badge" class="px-3 py-1 rounded-full bg-accentSoft text-accent text-xs font-bold">1 / 4</span>
+            <button type="button" onclick="openLessonSheet(currentSession.lessonId)" class="px-3 py-2 rounded-xl bg-washi border border-hairline text-xs font-semibold hover:bg-accentSoft">Fiche</button>
+            <button type="button" onclick="toggleGlobalFurigana()" class="px-3 py-2 rounded-xl bg-washi border border-hairline text-xs font-semibold">Furigana : <span class="furi-state">ON</span></button>
+          </div>
+        </div>
+
+        <!-- Barre de progression de la session -->
+        <div class="h-2 rounded-full bg-paper border border-hairline overflow-hidden">
+          <div id="lp-progress-bar" class="h-full bg-accent transition-all duration-300" style="width: 25%"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 bg-paper rounded-3xl p-5 sm:p-6 border border-hairline shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
+              <span id="lp-ex-type" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amberSoft text-amber"></span>
+              <span id="lp-assisted-badge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amberSoft text-amber">Essai assisté (indice utilisé)</span>
+            </div>
+
+            <div class="space-y-1.5">
+              <h4 id="lp-ex-prompt" class="text-lg font-bold text-ink leading-snug"></h4>
+              <p id="lp-ex-sub" class="text-xs text-muted"></p>
+            </div>
+
+            <!-- Message de validation vide / erreur inline -->
+            <div id="lp-inline-error" class="hidden rounded-xl px-3 py-2 bg-vermilionSoft border border-vermilion/25 text-vermilion text-xs font-semibold"></div>
+
+            <!-- QCM -->
+            <div id="lp-qcm-container" class="hidden space-y-2"></div>
+
+            <!-- Saisie libre -->
+            <div id="lp-input-container" class="hidden space-y-2">
+              <label for="lp-answer-input" class="block text-xs font-semibold text-muted">Ta réponse en japonais (kana ou kanji)</label>
+              <textarea id="lp-answer-input" rows="2" class="w-full rounded-2xl border border-hairline bg-washi/70 px-4 py-3 font-jp text-base text-ink focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent" placeholder="Écris ta réponse ici..."></textarea>
+            </div>
+
+            <!-- INDICES STRICTEMENT MASQUÉS PAR DÉFAUT -->
+            <div class="rounded-2xl bg-washi border border-hairline p-3.5 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-ink">Aide &amp; indices</span>
+                <button id="lp-hint-btn" type="button" onclick="revealNextHint()" class="px-3 py-1.5 rounded-xl bg-paper border border-hairline text-xs font-bold text-amber hover:bg-amberSoft transition">
+                  Voir un indice (1/2)
+                </button>
+              </div>
+              <div id="lp-hint-box" class="hidden space-y-2 text-xs text-ink">
+                <div id="lp-hint-1" class="hidden rounded-xl bg-paper p-2.5 border border-hairline"></div>
+                <div id="lp-hint-2" class="hidden rounded-xl bg-paper p-2.5 border border-hairline space-y-2">
+                  <p id="lp-hint-2-text"></p>
+                  <div id="lp-rescue-blocks" class="flex flex-wrap gap-1.5"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <button id="lp-validate-btn" type="button" onclick="validateLessonExercise()" class="btn-accent px-5 py-3 rounded-2xl text-sm font-bold shadow-sm active:scale-[0.98]">
+                Valider et corriger
+              </button>
+              <button id="lp-next-btn" type="button" onclick="advanceLessonSession()" class="hidden px-5 py-3 rounded-2xl text-sm font-bold bg-ink text-white hover:opacity-90 active:scale-[0.98]">
+                Question suivante →
+              </button>
+            </div>
+          </div>
+
+          <!-- Correction par couches -->
+          <div class="bg-paper rounded-3xl p-5 sm:p-6 border border-hairline shadow-sm space-y-3">
+            <div class="flex items-center justify-between border-b border-hairline pb-3">
+              <h4 class="text-sm font-bold text-ink">Correction par couches</h4>
+              <span id="lp-summary-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-washi text-muted">En attente</span>
+            </div>
+            <div id="lp-layer-1" class="rounded-2xl p-3 border border-hairline bg-washi text-xs leading-relaxed text-muted"><strong>1. Grammaire :</strong> En attente de validation.</div>
+            <div id="lp-layer-2" class="rounded-2xl p-3 border border-hairline bg-washi text-xs leading-relaxed text-muted"><strong>2. Particules :</strong> En attente de validation.</div>
+            <div id="lp-layer-3" class="rounded-2xl p-3 border border-hairline bg-washi text-xs leading-relaxed text-muted"><strong>3. Style :</strong> En attente de validation.</div>
+            <div id="lp-tags-row" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vue C : ÉCRAN DE FIN DE SESSION (state === 'summary') -->
+      <div id="lesson-summary-view" class="hidden space-y-5"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ONGLET 3 : EXAMEN (ALÉATOIRE + SUMMARY)                             -->
+    <!-- =================================================================== -->
+    <section id="tab-exam" class="tab-panel space-y-5">
+      <!-- Config -->
+      <div id="exam-setup-view" class="space-y-5">
+        <div class="bg-paper rounded-3xl p-5 sm:p-6 border border-hairline shadow-sm space-y-5">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-accent">Évaluation aléatoire</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-ink mt-0.5">Composer un examen différent à chaque fois</h2>
+            <p class="text-sm text-muted mt-1">Questions et ordre des choix QCM mélangés à chaque lancement, suivi d'un écran de bilan détaillé.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="space-y-1.5">
+              <label for="exam-scope" class="block text-xs font-bold text-ink">Contenu</label>
+              <select id="exam-scope" class="w-full rounded-2xl border border-hairline bg-washi px-3.5 py-2.5 text-sm font-semibold text-ink">
+                <option value="SEEN">Notions vues (fallback N5+N4)</option>
+                <option value="N5">Tout N5</option>
+                <option value="N4">Tout N4</option>
+                <option value="MIX" selected>Mixte N5 + N4</option>
+              </select>
+            </div>
+            <div class="space-y-1.5">
+              <label for="exam-count" class="block text-xs font-bold text-ink">Nombre de questions</label>
+              <select id="exam-count" class="w-full rounded-2xl border border-hairline bg-washi px-3.5 py-2.5 text-sm font-semibold text-ink">
+                <option value="5">5 questions</option>
+                <option value="8" selected>8 questions</option>
+                <option value="10">10 questions</option>
+              </select>
+            </div>
+            <div class="space-y-1.5">
+              <label class="block text-xs font-bold text-ink">Chronomètre</label>
+              <label class="h-[42px] px-3.5 rounded-2xl border border-hairline bg-washi flex items-center justify-between cursor-pointer">
+                <span class="text-xs font-semibold text-ink">1 min / question</span>
+                <input id="exam-timer-toggle" type="checkbox" class="w-4 h-4 accent-accent" />
+              </label>
+            </div>
+          </div>
+
+          <button type="button" onclick="startExamSession()" class="btn-accent px-6 py-3.5 rounded-2xl text-sm font-bold shadow-sm active:scale-[0.98]">
+            Démarrer l'examen aléatoire
+          </button>
+        </div>
+
+        <div class="bg-paper rounded-3xl p-5 sm:p-6 border border-hairline shadow-sm space-y-3">
+          <h3 class="text-sm font-bold text-ink">Historique des examens</h3>
+          <div id="exam-history-list" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- Playing -->
+      <div id="exam-playing-view" class="hidden space-y-4">
+        <div class="bg-paper rounded-3xl p-4 sm:p-5 border border-hairline shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="ex-progress-label" class="px-3 py-1 rounded-full bg-accentSoft text-accent text-xs font-bold">1 / 8</span>
+            <span id="ex-q-level" class="px-2.5 py-1 rounded-full bg-washi border border-hairline text-xs font-bold">N5</span>
+            <span id="ex-q-type" class="px-2.5 py-1 rounded-full bg-amberSoft text-amber text-xs font-bold">QCM</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="ex-timer-display" class="hidden px-3 py-1 rounded-full bg-ink text-white text-xs font-mono font-bold">08:00</span>
+            <button type="button" onclick="showExamSetup()" class="text-xs font-bold text-vermilion hover:underline">Quitter</button>
+          </div>
+        </div>
+
+        <div class="h-2 rounded-full bg-paper border border-hairline overflow-hidden">
+          <div id="ex-progress-bar" class="h-full bg-accent transition-all duration-300" style="width: 12%"></div>
+        </div>
+
+        <div class="bg-paper rounded-3xl p-5 sm:p-6 border border-hairline shadow-sm space-y-4">
+          <h3 id="ex-q-prompt" class="text-lg sm:text-xl font-bold text-ink leading-snug"></h3>
+          <div id="ex-inline-error" class="hidden rounded-xl px-3 py-2 bg-vermilionSoft border border-vermilion/25 text-vermilion text-xs font-semibold"></div>
+          <div id="ex-qcm-box" class="hidden space-y-2"></div>
+          <div id="ex-write-box" class="hidden space-y-2">
+            <label for="ex-answer-input" class="block text-xs font-semibold text-muted">Ta réponse en japonais</label>
+            <textarea id="ex-answer-input" rows="2" class="w-full rounded-2xl border border-hairline bg-washi/70 px-4 py-3 font-jp text-base text-ink focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent" placeholder="Écris ta réponse ici..."></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <button id="ex-validate-btn" type="button" onclick="validateExamQuestion()" class="btn-accent px-6 py-3 rounded-2xl text-sm font-bold shadow-sm active:scale-[0.98]">
+              Valider et corriger
+            </button>
+            <span id="ex-lesson-tag" class="text-xs text-muted"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <div id="exam-summary-view" class="hidden space-y-5"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ONGLET 4 : CALENDRIER                                               -->
+    <!-- =================================================================== -->
+    <section id="tab-calendar" class="tab-panel space-y-5">
+      <div class="bg-paper rounded-3xl p-5 sm:p-6 border border-hairline shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-accent">Rétroplanning JLPT</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-ink mt-0.5">En route vers juillet</h2>
+          <p id="cal-subtitle" class="text-sm text-muted mt-1">Rythme normal • 5 nouveaux points / semaine</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <label class="bg-amberSoft border border-amber/25 rounded-2xl px-4 py-3 flex items-center gap-3 cursor-pointer">
+            <div>
+              <p class="text-xs font-bold text-ink">Semaine chargée</p>
+              <p class="text-[11px] text-muted">Allège les nouvelles règles</p>
+            </div>
+            <input id="busy-week-checkbox" type="checkbox" onchange="toggleBusyWeek(this.checked)" class="w-5 h-5 accent-amber cursor-pointer" />
+          </label>
+          <div class="text-right">
+            <p class="text-2xl font-extrabold text-accent leading-none">J-<span id="cal-days">186</span></p>
+            <p class="text-[11px] text-muted mt-1">dim. 4 juillet</p>
+          </div>
+        </div>
+      </div>
+      <div id="timeline-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ONGLET 5 : STATS                                                    -->
+    <!-- =================================================================== -->
+    <section id="tab-stats" class="tab-panel space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-paper rounded-3xl p-5 sm:p-6 border border-hairline shadow-sm space-y-3">
+          <h3 class="text-sm font-bold text-ink">Maîtrise QCM vs Écriture active</h3>
+          <div id="stats-qcm-vs-writing"></div>
+        </div>
+        <div class="bg-paper rounded-3xl p-5 sm:p-6 border border-hairline shadow-sm space-y-3">
+          <h3 class="text-sm font-bold text-ink">Taux de réussite des examens</h3>
+          <div id="stats-exam-chart"></div>
+        </div>
+      </div>
+
+      <div class="bg-paper rounded-3xl p-5 sm:p-6 border border-hairline shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-ink">Profil des tags d'erreurs récurrents</h3>
+            <p class="text-xs text-muted">Enregistrés automatiquement dans localStorage</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="exportBackupJson()" class="px-3 py-2 rounded-xl bg-washi border border-hairline text-xs font-semibold hover:bg-accentSoft">Exporter JSON</button>
+            <label class="px-3 py-2 rounded-xl bg-washi border border-hairline text-xs font-semibold hover:bg-accentSoft cursor-pointer">
+              Importer JSON
+              <input type="file" accept=".json,application/json" onchange="importBackupJson(event)" class="hidden" />
+            </label>
+            <button type="button" onclick="resetAllProgress()" class="px-3 py-2 rounded-xl bg-vermilionSoft text-vermilion text-xs font-semibold">Réinitialiser</button>
+          </div>
+        </div>
+        <div id="stats-error-tags" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <div class="bg-paper rounded-3xl p-5 sm:p-6 border border-hairline shadow-sm space-y-3">
+        <h3 class="text-sm font-bold text-ink">Historique complet des examens</h3>
+        <div id="stats-exam-history" class="space-y-2"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Navigation basse mobile fixe -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-paper/95 backdrop-blur-md border-t border-hairline px-1 py-1.5 grid grid-cols-5 gap-0.5">
+    <button data-tab="home" onclick="switchTab('home')" class="nav-btn flex flex-col items-center py-1 rounded-xl text-[10px] font-semibold">Accueil</button>
+    <button data-tab="lessons" onclick="switchTab('lessons')" class="nav-btn flex flex-col items-center py-1 rounded-xl text-[10px] font-semibold">Leçons</button>
+    <button data-tab="exam" onclick="switchTab('exam')" class="nav-btn flex flex-col items-center py-1 rounded-xl text-[10px] font-semibold">Examen</button>
+    <button data-tab="calendar" onclick="switchTab('calendar')" class="nav-btn flex flex-col items-center py-1 rounded-xl text-[10px] font-semibold">Calendrier</button>
+    <button data-tab="stats" onclick="switchTab('stats')" class="nav-btn flex flex-col items-center py-1 rounded-xl text-[10px] font-semibold">Stats</button>
+  </nav>
+
+  <!-- Modale Fiche de Leçon -->
+  <div id="lesson-sheet-modal" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-paper rounded-3xl border border-hairline shadow-2xl w-full max-w-xl max-h-[88dvh] overflow-y-auto p-5 sm:p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-hairline pb-3">
+        <div>
+          <span id="sheet-level" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-accentSoft text-accent">N5</span>
+          <h3 id="sheet-title" class="text-lg font-extrabold text-ink mt-1"></h3>
+          <p id="sheet-form" class="text-sm font-jp text-muted"></p>
+        </div>
+        <button type="button" onclick="closeLessonSheet()" class="w-8 h-8 rounded-xl hover:bg-washi text-muted hover:text-ink text-xl leading-none">&times;</button>
+      </div>
+      <div id="sheet-rule" class="text-sm text-ink leading-relaxed bg-washi rounded-2xl p-4 border border-hairline"></div>
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-muted">Exemples</h4>
+          <button type="button" onclick="toggleGlobalFurigana()" class="text-xs font-semibold text-accent hover:underline">Furigana : <span class="furi-state">ON</span></button>
+        </div>
+        <div id="sheet-examples" class="space-y-2"></div>
+      </div>
+      <div class="rounded-2xl p-3.5 bg-amberSoft/80 border border-amber/25 text-xs text-ink">
+        <strong>Piège fréquent :</strong> <span id="sheet-trap"></span>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeLessonSheet()" class="px-4 py-2.5 rounded-xl bg-washi border border-hairline text-xs font-semibold">Fermer</button>
+        <button id="sheet-start-btn" type="button" class="btn-accent px-4 py-2.5 rounded-xl text-xs font-bold">Lancer les 4 exercices</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =======================================================================
+    // 1. NORMALISATION JAPONAISE ROBUSTE (NE PLANTE JAMAIS)
+    // =======================================================================
+    function normalizeJp(str) {
+      if (str == null) return '';
+      return String(str)
+        .replace(/[\u3000\s]+/g, '')           // espaces normaux & pleine largeur
+        .replace(/[、。！？,.!?「」『』()（）〜~・]/g, '') // ponctuation
+        .trim()
+        .toLowerCase();
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =======================================================================
+    // 2. CATALOGUE : 12 LEÇONS (6 N5 + 6 N4) × 4 EXERCICES = 48 EXERCICES
+    // =======================================================================
+    const LESSONS = [
+      // ---------------------------- N5 ----------------------------
+      {
+        id: 'n5-wa-ga', level: 'N5', title: 'Thème vs sujet', form: 'は / が',
+        rule: 'は introduit le thème connu ou un contraste ; が marque le sujet nouveau ou met l’accent sur la réponse à une question.',
+        examples: [
+          { jp: '<ruby>私<rt>わたし</rt></ruby>は<ruby>学生<rt>がくせい</rt></ruby>です。', fr: 'Je suis étudiant.' },
+          { jp: '<ruby>誰<rt>だれ</rt></ruby>が<ruby>来<rt>き</rt></ruby>ますか。', fr: 'Qui vient ?' }
+        ],
+        trap: 'Après 誰 / 何 / どこ en position sujet, utilise が (jamais は).',
+        exercises: [
+          {
+            id: 'n5-wa-ga-1', type: 'qcm', typeLabel: 'QCM contextualisé',
+            prompt: '« Qui vient demain ? » — <ruby>明日<rt>あした</rt></ruby>、<ruby>誰<rt>だれ</rt></ruby>（　）<ruby>来<rt>き</rt></ruby>ますか。',
+            choices: ['が', 'は', 'を', 'に'], answer: 'が',
+            hint1: '誰 est un mot interrogatif en position sujet.',
+            hint2: 'Un sujet interrogatif prend la particule が.',
+            explain: '誰が来ますか。utilise が pour focaliser le sujet inconnu.',
+            tag: 'particule_wa_ga'
+          },
+          {
+            id: 'n5-wa-ga-2', type: 'completion', typeLabel: 'Complétion ciblée',
+            prompt: 'Complète avec la particule : <ruby>私<rt>わたし</rt></ruby>（　）<ruby>学生<rt>がくせい</rt></ruby>です。',
+            expected: ['は', '私は学生です', 'わたしはがくせいです'],
+            hint1: 'Tu présentes un thème connu (« Quant à moi... »).',
+            hint2: 'La particule de thème s’écrit は.',
+            blocks: ['は'],
+            explain: '私は学生です。',
+            tag: 'particule_wa_ga'
+          },
+          {
+            id: 'n5-wa-ga-3', type: 'transformation', typeLabel: 'Transformation',
+            prompt: 'Transforme « 私は行きます » pour insister sur « C’est moi qui y vais ».',
+            expected: ['私が行きます', 'わたしがいきます'],
+            hint1: 'Remplace la particule de thème par la particule de sujet.',
+            hint2: 'Structure : 私 + が + 行きます。',
+            blocks: ['私', 'が', '行きます', '。'],
+            explain: '私が行きます。met en valeur le sujet.',
+            tag: 'particule_wa_ga'
+          },
+          {
+            id: 'n5-wa-ga-4', type: 'writing', typeLabel: 'Écriture active FR → JP',
+            prompt: 'Traduis : « Qui vient ? »',
+            expected: ['誰が来ますか', 'だれがきますか'],
+            hint1: 'Vocabulaire : 誰 (qui) + 来る (venir, poli).',
+            hint2: 'Structure : 誰 + が + 来ますか。',
+            blocks: ['誰', 'が', '来ますか', '。'],
+            checkGrammar: v => v.includes('来ます') || v.includes('きます'),
+            checkParticle: v => v.includes('誰が') || v.includes('だれが'),
+            grammarOkMsg: 'Forme polie 来ますか exacte.',
+            grammarKoMsg: 'Attendu : 来ますか.',
+            particleOkMsg: 'Particule が exacte après 誰.',
+            particleKoMsg: 'Utilise が après 誰 (pas は).',
+            styleMsg: 'À l’oral familier : 誰が来る？',
+            tag: 'particule_wa_ga'
+          }
+        ]
+      },
+      {
+        id: 'n5-te-form', level: 'N5', title: 'Forme en て / demande', form: '〜てください',
+        rule: 'La forme en て relie des actions et permet de formuler une demande polie avec ください.',
+        examples: [{ jp: '<ruby>窓<rt>まど</rt></ruby>をあけてください。', fr: 'Ouvrez la fenêtre, s’il vous plaît.' }],
+        trap: '飲む → 飲んで, 行く → 行って, 聞く → 聞いて.',
+        exercises: [
+          {
+            id: 'n5-te-1', type: 'qcm', typeLabel: 'QCM contextualisé',
+            prompt: '« Écoutez, s’il vous plaît. » (<ruby>聞<rt>き</rt></ruby>く)',
+            choices: ['聞いてください', '聞いでください', '聞きますください', '聞くください'], answer: '聞いてください',
+            hint1: 'Les verbes en 〜く passent en 〜いて.',
+            hint2: '聞く → 聞いて + ください.',
+            explain: '聞きます → 聞いてください.',
+            tag: 'conjugaison_te'
+          },
+          {
+            id: 'n5-te-2', type: 'completion', typeLabel: 'Complétion ciblée',
+            prompt: 'Complète avec la forme en て de <ruby>飲<rt>の</rt></ruby>む : <ruby>水<rt>みず</rt></ruby>を（　）ください。',
+            expected: ['飲んで', 'のんで', '水を飲んでください', 'みずをのんでください'],
+            hint1: 'Les verbes en 〜む passent en 〜んで.',
+            hint2: '飲む → 飲んで.',
+            blocks: ['飲んで'],
+            explain: '水を飲んでください。',
+            tag: 'conjugaison_te'
+          },
+          {
+            id: 'n5-te-3', type: 'transformation', typeLabel: 'Transformation',
+            prompt: 'Transforme « あけます » en demande polie.',
+            expected: ['あけてください', '開けてください'],
+            hint1: 'あける est un verbe ichidan (groupe 2).',
+            hint2: 'あける → あけて + ください.',
+            blocks: ['あけて', 'ください', '。'],
+            explain: 'あけてください。',
+            tag: 'conjugaison_te'
+          },
+          {
+            id: 'n5-te-4', type: 'writing', typeLabel: 'Écriture active FR → JP',
+            prompt: 'Traduis : « Ouvrez la fenêtre, s’il vous plaît. »',
+            expected: ['窓をあけてください', '窓を開けてください', 'まどをあけてください'],
+            hint1: '窓 (fenêtre) + あける (ouvrir).',
+            hint2: 'Structure : 窓 + を + あけてください。',
+            blocks: ['窓', 'を', 'あけて', 'ください', '。'],
+            checkGrammar: v => v.includes('あけてください') || v.includes('開けてください'),
+            checkParticle: v => v.includes('を'),
+            grammarOkMsg: 'Forme en て + ください validée.',
+            grammarKoMsg: 'Conjugue あける en あけてください.',
+            particleOkMsg: 'Particule を exacte.',
+            particleKoMsg: 'Ajoute を après 窓.',
+            styleMsg: 'Plus soutenu : 窓をお開けください。',
+            tag: 'conjugaison_te'
+          }
+        ]
+      },
+      {
+        id: 'n5-te-iru', level: 'N5', title: 'Action en cours / état', form: '〜ている',
+        rule: 'Exprime une action en train de se dérouler ou un état résultant.',
+        examples: [{ jp: '<ruby>今<rt>いま</rt></ruby>、<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>しています。', fr: 'J’étudie le japonais maintenant.' }],
+        trap: '結婚している signifie « être marié » (état).',
+        exercises: [
+          {
+            id: 'n5-te-iru-1', type: 'qcm', typeLabel: 'QCM contextualisé',
+            prompt: '« Il pleut maintenant » :',
+            choices: ['今、雨が降っています。', '今、雨が降ります。', '今、雨が降りました。', '今、雨が降るです。'], answer: '今、雨が降っています。',
+            hint1: 'Action en cours au présent.',
+            hint2: 'Utilise 〜ています.',
+            explain: '雨が降っています marque l’action en cours.',
+            tag: 'grammaire_te_iru'
+          },
+          {
+            id: 'n5-te-iru-2', type: 'completion', typeLabel: 'Complétion ciblée',
+            prompt: 'Complète : <ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>（　）。',
+            expected: ['しています', 'している', '勉強しています', 'べんきょうしています'],
+            hint1: 'Verbe する à la forme en て + います.',
+            hint2: 'する → して + います.',
+            blocks: ['して', 'います'],
+            explain: '日本語を勉強しています。',
+            tag: 'grammaire_te_iru'
+          },
+          {
+            id: 'n5-te-iru-3', type: 'transformation', typeLabel: 'Transformation',
+            prompt: 'Passe « 本を読みます » à l’action en cours polie.',
+            expected: ['本を読んでいます', 'ほんをよんでいます'],
+            hint1: '読む passe en 読んで.',
+            hint2: '本を + 読んで + います.',
+            blocks: ['本を', '読んで', 'います', '。'],
+            explain: '本を読んでいます。',
+            tag: 'grammaire_te_iru'
+          },
+          {
+            id: 'n5-te-iru-4', type: 'writing', typeLabel: 'Écriture active FR → JP',
+            prompt: 'Traduis : « J’étudie le japonais maintenant. »',
+            expected: ['今日本語を勉強しています', 'いまにほんごをべんきょうしています'],
+            hint1: 'Vocabulaire : 今 / 日本語 / 勉強する.',
+            hint2: 'Structure : 今、日本語を + 勉強しています。',
+            blocks: ['今、', '日本語を', '勉強して', 'います', '。'],
+            checkGrammar: v => v.includes('勉強しています') || v.includes('べんきょうしています'),
+            checkParticle: v => v.includes('を'),
+            grammarOkMsg: '〜ています exact.',
+            grammarKoMsg: 'Utilise 勉強しています.',
+            particleOkMsg: 'Particule を exacte.',
+            particleKoMsg: 'Ajoute を après 日本語.',
+            styleMsg: 'Oral familier : 今、日本語勉強してる。',
+            tag: 'grammaire_te_iru'
+          }
+        ]
+      },
+      {
+        id: 'n5-permission', level: 'N5', title: 'Permission & interdiction', form: '〜てもいい / 〜てはいけない',
+        rule: '〜てもいい exprime l’autorisation ; 〜てはいけない exprime l’interdiction.',
+        examples: [{ jp: 'ここで<ruby>写真<rt>しゃしん</rt></ruby>をとってもいいですか。', fr: 'Puis-je prendre une photo ici ?' }],
+        trap: 'Ne confonds pas 〜てもいい (permis) et 〜てはいけない (interdit).',
+        exercises: [
+          {
+            id: 'n5-perm-1', type: 'qcm', typeLabel: 'QCM contextualisé',
+            prompt: '« Il ne faut pas fumer ici » :',
+            choices: ['ここでたばこをすってはいけません。', 'ここでたばこをすってもいいです。', 'ここでたばこをすいます。', 'ここでたばこをすいたいです。'], answer: 'ここでたばこをすってはいけません。',
+            hint1: 'Il s’agit d’une interdiction.',
+            hint2: 'Interdiction = 〜てはいけません.',
+            explain: 'すってはいけません exprime l’interdiction.',
+            tag: 'grammaire_permission'
+          },
+          {
+            id: 'n5-perm-2', type: 'completion', typeLabel: 'Complétion ciblée',
+            prompt: 'Complète : <ruby>入<rt>はい</rt></ruby>っ（　）いいですか。',
+            expected: ['ても', '入っても', 'はいっても'],
+            hint1: 'Forme en て + particule de concession + いいですか.',
+            hint2: 'Attendu : ても.',
+            blocks: ['ても'],
+            explain: '入ってもいいですか。',
+            tag: 'grammaire_permission'
+          },
+          {
+            id: 'n5-perm-3', type: 'transformation', typeLabel: 'Transformation',
+            prompt: 'Transforme « 写真をとります » en demande de permission.',
+            expected: ['写真をとってもいいですか', '写真を撮ってもいいですか', 'しゃしんをとってもいいですか'],
+            hint1: 'Passe とる à la forme en て (とって).',
+            hint2: '写真を + とってもいいですか.',
+            blocks: ['写真を', 'とっても', 'いいですか', '。'],
+            explain: '写真をとってもいいですか。',
+            tag: 'grammaire_permission'
+          },
+          {
+            id: 'n5-perm-4', type: 'writing', typeLabel: 'Écriture active FR → JP',
+            prompt: 'Traduis : « Puis-je prendre une photo ici ? »',
+            expected: ['ここで写真を撮ってもいいですか', 'ここで写真をとってもいいですか', 'ここでしゃしんをとってもいいですか'],
+            hint1: 'Lieu : ここで / Objet : 写真を.',
+            hint2: 'Structure : ここで + 写真を + とってもいいですか.',
+            blocks: ['ここで', '写真を', 'とっても', 'いいですか', '。'],
+            checkGrammar: v => v.includes('てもいい'),
+            checkParticle: v => v.includes('で') && v.includes('を'),
+            grammarOkMsg: '〜てもいいですか exact.',
+            grammarKoMsg: 'Attendu : とってもいいですか.',
+            particleOkMsg: 'で et を exacts.',
+            particleKoMsg: 'Vérifie ここで et 写真を.',
+            styleMsg: 'Très poli : 写真を撮らせていただけますか。',
+            tag: 'grammaire_permission'
+          }
+        ]
+      },
+      {
+        id: 'n5-tai', level: 'N5', title: 'Désir personnel', form: '〜たい',
+        rule: 'Se fixe sur la base en ます pour dire ce que l’on veut faire.',
+        examples: [{ jp: '<ruby>日本<rt>にほん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きたいです。', fr: 'Je veux aller au Japon.' }],
+        trap: '〜たい se conjugue comme un adjectif en い (たくない, たかった).',
+        exercises: [
+          {
+            id: 'n5-tai-1', type: 'qcm', typeLabel: 'QCM contextualisé',
+            prompt: '« Je veux manger des sushis » :',
+            choices: ['すしを食べたいです。', 'すしを食べるたいです。', 'すしを食べますたい。', 'すしを食べたです。'], answer: 'すしを食べたいです。',
+            hint1: 'Remplace ます par たい.',
+            hint2: '食べます → 食べたいです.',
+            explain: '〜たい s’attache au radical en ます.',
+            tag: 'conjugaison_tai'
+          },
+          {
+            id: 'n5-tai-2', type: 'completion', typeLabel: 'Complétion ciblée',
+            prompt: 'Complète (négatif) : <ruby>今日<rt>きょう</rt></ruby>は<ruby>出<rt>で</rt></ruby>かけ（　）です。',
+            expected: ['たくない', '出かけたくない', 'でかけたくない'],
+            hint1: 'Négatif d’un adjectif en い.',
+            hint2: 'たい → たくない.',
+            blocks: ['たくない'],
+            explain: '出かけたくないです。',
+            tag: 'conjugaison_tai'
+          },
+          {
+            id: 'n5-tai-3', type: 'transformation', typeLabel: 'Transformation',
+            prompt: 'Transforme « 日本へ行きます » en « Je veux aller au Japon ».',
+            expected: ['日本へ行きたいです', '日本に行きたいです', 'にほんへいきたいです', 'にほんにいきたいです'],
+            hint1: 'Retire ます et ajoute たいです.',
+            hint2: '日本へ + 行きたいです.',
+            blocks: ['日本へ', '行きたいです', '。'],
+            explain: '日本へ行きたいです。',
+            tag: 'conjugaison_tai'
+          },
+          {
+            id: 'n5-tai-4', type: 'writing', typeLabel: 'Écriture active FR → JP',
+            prompt: 'Traduis : « Je veux aller au Japon. »',
+            expected: ['日本へ行きたいです', '日本に行きたいです', 'にほんへいきたいです', 'にほんにいきたいです'],
+            hint1: 'Vocabulaire : 日本 / 行く.',
+            hint2: 'Structure : 日本へ + 行きたいです.',
+            blocks: ['日本へ', '行きたいです', '。'],
+            checkGrammar: v => v.includes('行きたい') || v.includes('いきたい'),
+            checkParticle: v => v.includes('へ') || v.includes('に'),
+            grammarOkMsg: 'Forme en たい exacte.',
+            grammarKoMsg: 'Attendu : 行きたいです.',
+            particleOkMsg: 'Particule de direction valide.',
+            particleKoMsg: 'Ajoute へ ou に après 日本.',
+            styleMsg: 'Nuance douce : 日本に行きたいと思っています。',
+            tag: 'conjugaison_tai'
+          }
+        ]
+      },
+      {
+        id: 'n5-toki', level: 'N5', title: 'Moment d’une action', form: '〜前に / 〜とき',
+        rule: 'Situe une action avant (前に) ou au moment de (とき) une autre action.',
+        examples: [{ jp: '<ruby>寝<rt>ね</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に、<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>みます。', fr: 'Avant de dormir, je lis un livre.' }],
+        trap: 'Devant 前に, le verbe est toujours à la forme du dictionnaire.',
+        exercises: [
+          {
+            id: 'n5-toki-1', type: 'qcm', typeLabel: 'QCM contextualisé',
+            prompt: '« Avant de manger, je me lave les mains. »',
+            choices: ['食べる前に', '食べた前に', '食べて前に', '食べます前に'], answer: '食べる前に',
+            hint1: '前に demande le présent du dictionnaire.',
+            hint2: '食べる + 前に.',
+            explain: 'Toujours verbe au dictionnaire devant 前に.',
+            tag: 'grammaire_temps'
+          },
+          {
+            id: 'n5-toki-2', type: 'completion', typeLabel: 'Complétion ciblée',
+            prompt: 'Complète : <ruby>寝<rt>ね</rt></ruby>る（　）、<ruby>歯<rt>は</rt></ruby>をみがきます。',
+            expected: ['前に', 'まえに'],
+            hint1: 'Signifie « avant de ».',
+            hint2: '前 + に.',
+            blocks: ['前に'],
+            explain: '寝る前に、歯をみがきます。',
+            tag: 'grammaire_temps'
+          },
+          {
+            id: 'n5-toki-3', type: 'transformation', typeLabel: 'Transformation',
+            prompt: 'Relie avec 前に : 寝ます / 本を読みます。',
+            expected: ['寝る前に本を読みます', 'ねるまえにほんをよみます'],
+            hint1: '寝ます → 寝る (dictionnaire).',
+            hint2: '寝る前に、本を読みます。',
+            blocks: ['寝る前に、', '本を', '読みます', '。'],
+            explain: '寝る前に、本を読みます。',
+            tag: 'grammaire_temps'
+          },
+          {
+            id: 'n5-toki-4', type: 'writing', typeLabel: 'Écriture active FR → JP',
+            prompt: 'Traduis : « Avant de dormir, je lis un livre. »',
+            expected: ['寝る前に本を読みます', 'ねるまえにほんをよみます'],
+            hint1: 'Vocabulaire : 寝る / 本 / 読む.',
+            hint2: 'Structure : 寝る前に、本を読みます。',
+            blocks: ['寝る前に、', '本を', '読みます', '。'],
+            checkGrammar: v => v.includes('前に') || v.includes('まえに'),
+            checkParticle: v => v.includes('を'),
+            grammarOkMsg: '前に bien employé.',
+            grammarKoMsg: 'Attendu : 寝る前に.',
+            particleOkMsg: '本を exact.',
+            particleKoMsg: 'Ajoute を après 本.',
+            styleMsg: 'Naturel : 寝る前によく本を読みます。',
+            tag: 'grammaire_temps'
+          }
+        ]
+      },
+
+      // ---------------------------- N4 ----------------------------
+      {
+        id: 'n4-ta-koto-aru', level: 'N4', title: 'Expérience passée', form: '〜たことがある',
+        rule: 'Exprime le fait d’avoir déjà vécu une expérience au moins une fois.',
+        examples: [{ jp: '<ruby>京都<rt>きょうと</rt></ruby>に<ruby>行<rt>い</rt></ruby>ったことがあります。', fr: 'Je suis déjà allé à Kyoto.' }],
+        trap: 'Toujours la forme en た (行った), jamais le dictionnaire (行く).',
+        exercises: [
+          {
+            id: 'n4-ta-1', type: 'qcm', typeLabel: 'QCM contextualisé',
+            prompt: '« J’ai déjà mangé du natto. » :',
+            choices: ['納豆を食べたことがあります。', '納豆を食べることがあります。', '納豆を食べていることがあります。', '納豆を食べますことがあります。'], answer: '納豆を食べたことがあります。',
+            hint1: 'L’expérience passée demande la forme en た.',
+            hint2: '食べた + ことがあります.',
+            explain: '〜たことがある exprime l’expérience passée.',
+            tag: 'grammaire_ta_koto_aru'
+          },
+          {
+            id: 'n4-ta-2', type: 'completion', typeLabel: 'Complétion ciblée',
+            prompt: 'Complète : <ruby>富士山<rt>ふじさん</rt></ruby>を<ruby>見<rt>み</rt></ruby>（　）ことがあります。',
+            expected: ['た', '見た', 'みた'],
+            hint1: 'Forme en た de 見る.',
+            hint2: '見る → 見た.',
+            blocks: ['た'],
+            explain: '富士山を見たことがあります。',
+            tag: 'grammaire_ta_koto_aru'
+          },
+          {
+            id: 'n4-ta-3', type: 'transformation', typeLabel: 'Transformation',
+            prompt: 'Transforme « 京都に行きます » en expérience passée polie.',
+            expected: ['京都に行ったことがあります', '京都へ行ったことがあります', 'きょうとにいったことがあります', 'きょうとへいったことがあります'],
+            hint1: '行く → 行った (irrégulier).',
+            hint2: '京都に + 行った + ことがあります.',
+            blocks: ['京都に', '行った', 'ことがあります', '。'],
+            explain: '京都に行ったことがあります。',
+            tag: 'grammaire_ta_koto_aru'
+          },
+          {
+            id: 'n4-ta-4', type: 'writing', typeLabel: 'Écriture active FR → JP',
+            prompt: 'Traduis : « Je suis déjà allé à Kyoto. »',
+            expected: ['京都に行ったことがあります', '京都へ行ったことがあります', 'きょうとにいったことがあります', 'きょうとへいったことがあります'],
+            hint1: 'Destination : 京都に / Verbe : 行く au passé neutre.',
+            hint2: 'Structure : 京都に + 行った + ことがあります.',
+            blocks: ['京都に', '行った', 'ことがあります', '。'],
+            checkGrammar: v => (v.includes('行った') || v.includes('いった')) && (v.includes('ことがある') || v.includes('ことがあります')),
+            checkParticle: v => v.includes('に') || v.includes('へ'),
+            grammarOkMsg: 'Forme en た + ことがあります exacte.',
+            grammarKoMsg: 'Attendu : 行ったことがあります (pas 行く).',
+            particleOkMsg: 'Particule de direction valide.',
+            particleKoMsg: 'Ajoute に ou へ après 京都.',
+            styleMsg: 'Ajoute 一度 pour insister sur « une fois ».',
+            tag: 'grammaire_ta_koto_aru'
+          }
+        ]
+      },
+      {
+        id: 'n4-ta-ho-ga-ii', level: 'N4', title: 'Conseil / recommandation', form: '〜たほうがいい',
+        rule: 'Donne un conseil pratique ; au négatif : 〜ないほうがいい.',
+        examples: [{ jp: '<ruby>傘<rt>かさ</rt></ruby>を<ruby>持<rt>も</rt></ruby>っていったほうがいいです。', fr: 'Tu ferais mieux d’emporter un parapluie.' }],
+        trap: 'Vérifie la particule (傘を持つ) et le verbe composé 持っていく.',
+        exercises: [
+          {
+            id: 'n4-ho-1', type: 'qcm', typeLabel: 'QCM contextualisé',
+            prompt: '« Tu ferais mieux de dormir tôt ce soir. » :',
+            choices: ['今夜早く寝たほうがいいです。', '今夜早く寝るほうがいいです。', '今夜早く寝てほうがいいです。', '今夜早く寝たことがいいです。'], answer: '今夜早く寝たほうがいいです。',
+            hint1: 'Conseil positif = forme en た.',
+            hint2: '寝た + ほうがいいです.',
+            explain: '〜たほうがいい donne un conseil clair.',
+            tag: 'grammaire_ta_ho_ga_ii'
+          },
+          {
+            id: 'n4-ho-2', type: 'completion', typeLabel: 'Complétion ciblée',
+            prompt: 'Complète (conseil négatif) : <ruby>行<rt>い</rt></ruby>か（　）ほうがいいです。',
+            expected: ['ない', '行かない', 'いかない'],
+            hint1: 'Un conseil négatif utilise la forme en ない.',
+            hint2: '行く → 行かない + ほうがいいです.',
+            blocks: ['ない'],
+            explain: '行かないほうがいいです。',
+            tag: 'grammaire_ta_ho_ga_ii'
+          },
+          {
+            id: 'n4-ho-3', type: 'transformation', typeLabel: 'Transformation',
+            prompt: 'Transforme « 薬を飲みます » en conseil poli.',
+            expected: ['薬を飲んだほうがいいです', 'くすりをのんだほうがいいです'],
+            hint1: '飲む → 飲んだ.',
+            hint2: '薬を + 飲んだ + ほうがいいです.',
+            blocks: ['薬を', '飲んだ', 'ほうがいいです', '。'],
+            explain: '薬を飲んだほうがいいです。',
+            tag: 'grammaire_ta_ho_ga_ii'
+          },
+          {
+            id: 'n4-ho-4', type: 'writing', typeLabel: 'Écriture active FR → JP',
+            prompt: 'Traduis : « Tu ferais mieux d’emporter un parapluie. »',
+            expected: ['傘を持っていったほうがいいです', 'かさをもっていったほうがいいです', '傘を持ったほうがいいです'],
+            hint1: 'Objet : 傘を / Verbe composé : 持っていく.',
+            hint2: 'Structure : 傘を + 持っていった + ほうがいいです.',
+            blocks: ['傘を', '持っていった', 'ほうがいいです', '。'],
+            checkGrammar: v => v.includes('ほうがいい'),
+            checkParticle: v => v.includes('傘を') || v.includes('かさを'),
+            grammarOkMsg: '〜たほうがいいです exact.',
+            grammarKoMsg: 'Attendu : 〜たほうがいいです.',
+            particleOkMsg: '傘を exact (verbe transitif).',
+            particleKoMsg: 'Utilise を (pas が) avec 持つ.',
+            styleMsg: '持っていったほうがいい sonne plus naturel que 持ったほうがいい.',
+            tag: 'grammaire_ta_ho_ga_ii'
+          }
+        ]
+      },
+      {
+        id: 'n4-yoni-naru', level: 'N4', title: 'Changement de capacité', form: '〜ようになる',
+        rule: 'Indique qu’une habitude ou une capacité s’est installée progressivement.',
+        examples: [{ jp: '<ruby>今<rt>いま</rt></ruby>は<ruby>新聞<rt>しんぶん</rt></ruby>が<ruby>読<rt>よ</rt></ruby>めるようになりました。', fr: 'Maintenant, je peux lire le journal.' }],
+        trap: 'Pour une capacité acquise, préfère la forme potentielle (読める).',
+        exercises: [
+          {
+            id: 'n4-yo-1', type: 'qcm', typeLabel: 'QCM contextualisé',
+            prompt: '« Je peux maintenant parler japonais. » :',
+            choices: ['日本語が話せるようになりました。', '日本語を話すようになりました。', '日本語が話しますようになりました。', '日本語を話したいようになりました。'], answer: '日本語が話せるようになりました。',
+            hint1: 'Capacité acquise = forme potentielle.',
+            hint2: '話せる + ようになりました.',
+            explain: 'La forme potentielle exprime la capacité nouvellement acquise.',
+            tag: 'grammaire_potentiel_yoni_naru'
+          },
+          {
+            id: 'n4-yo-2', type: 'completion', typeLabel: 'Complétion ciblée',
+            prompt: 'Complète : <ruby>漢字<rt>かんじ</rt></ruby>が<ruby>書<rt>か</rt></ruby>ける（　）なりました。',
+            expected: ['ように'],
+            hint1: 'Liaison fixe entre le potentiel et なります.',
+            hint2: 'ように + なります.',
+            blocks: ['ように'],
+            explain: '漢字が書けるようになりました。',
+            tag: 'grammaire_potentiel_yoni_naru'
+          },
+          {
+            id: 'n4-yo-3', type: 'transformation', typeLabel: 'Transformation',
+            prompt: 'Passe « 新聞が読めます » à la capacité acquise (passé poli).',
+            expected: ['新聞が読めるようになりました', 'しんぶんがよめるようになりました'],
+            hint1: 'Forme neutre potentielle 読める.',
+            hint2: '新聞が + 読める + ようになりました.',
+            blocks: ['新聞が', '読める', 'ようになりました', '。'],
+            explain: '新聞が読めるようになりました。',
+            tag: 'grammaire_potentiel_yoni_naru'
+          },
+          {
+            id: 'n4-yo-4', type: 'writing', typeLabel: 'Écriture active FR → JP',
+            prompt: 'Traduis : « Maintenant, je peux lire le journal. »',
+            expected: ['今は新聞が読めるようになりました', 'いまはしんぶんがよめるようになりました'],
+            hint1: 'Temps : 今は / Objet potentiel : 新聞が.',
+            hint2: 'Structure : 今は + 新聞が + 読める + ようになりました.',
+            blocks: ['今は', '新聞が', '読める', 'ようになりました', '。'],
+            checkGrammar: v => (v.includes('読める') || v.includes('よめる')) && v.includes('ように'),
+            checkParticle: v => v.includes('が'),
+            grammarOkMsg: 'Potentiel + ようになる exact.',
+            grammarKoMsg: 'Utilise 読めるようになる.',
+            particleOkMsg: '新聞が exact avec le potentiel.',
+            particleKoMsg: 'Préfère が après 新聞 devant 読める.',
+            styleMsg: 'Progression naturelle bien rendue.',
+            tag: 'grammaire_potentiel_yoni_naru'
+          }
+        ]
+      },
+      {
+        id: 'n4-te-shimau', level: 'N4', title: 'Achèvement / regret', form: '〜てしまう',
+        rule: 'Marque une action menée jusqu’au bout, souvent avec un regret.',
+        examples: [{ jp: '<ruby>鍵<rt>かぎ</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れてしまいました。', fr: 'J’ai malheureusement oublié mes clés.' }],
+        trap: 'À l’oral familier, 〜てしまう devient 〜ちゃう / 〜じゃう.',
+        exercises: [
+          {
+            id: 'n4-sh-1', type: 'qcm', typeLabel: 'QCM contextualisé',
+            prompt: '« J’ai tout mangé sans m’en rendre compte » :',
+            choices: ['全部食べてしまいました。', '全部食べるしまいました。', '全部食べたしまいました。', '全部食べていきます。'], answer: '全部食べてしまいました。',
+            hint1: '〜てしまう se fixe sur la forme en て.',
+            hint2: '食べて + しまいました.',
+            explain: '〜てしまいました exprime l’achèvement complet ou le regret.',
+            tag: 'grammaire_te_shimau'
+          },
+          {
+            id: 'n4-sh-2', type: 'completion', typeLabel: 'Complétion ciblée',
+            prompt: 'Complète : <ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>遅<rt>おく</rt></ruby>れて（　）。',
+            expected: ['しまいました', 'しまった'],
+            hint1: 'Verbe しまう au passé poli.',
+            hint2: '遅れて + しまいました.',
+            blocks: ['しまいました'],
+            explain: '電車に遅れてしまいました。',
+            tag: 'grammaire_te_shimau'
+          },
+          {
+            id: 'n4-sh-3', type: 'transformation', typeLabel: 'Transformation',
+            prompt: 'Ajoute une nuance de regret à « 鍵を忘れました ».',
+            expected: ['鍵を忘れてしまいました', 'かぎをわすれてしまいました'],
+            hint1: '忘れる → 忘れて.',
+            hint2: '鍵を + 忘れて + しまいました.',
+            blocks: ['鍵を', '忘れて', 'しまいました', '。'],
+            explain: '鍵を忘れてしまいました。',
+            tag: 'grammaire_te_shimau'
+          },
+          {
+            id: 'n4-sh-4', type: 'writing', typeLabel: 'Écriture active FR → JP',
+            prompt: 'Traduis : « J’ai malheureusement oublié mes clés. »',
+            expected: ['鍵を忘れてしまいました', 'かぎをわすれてしまいました'],
+            hint1: 'Vocabulaire : 鍵 / 忘れる.',
+            hint2: 'Structure : 鍵を + 忘れて + しまいました.',
+            blocks: ['鍵を', '忘れて', 'しまいました', '。'],
+            checkGrammar: v => v.includes('忘れてしまい') || v.includes('わすれてしまい'),
+            checkParticle: v => v.includes('を'),
+            grammarOkMsg: '〜てしまう exact.',
+            grammarKoMsg: 'Attendu : 忘れてしまいました.',
+            particleOkMsg: '鍵を exact.',
+            particleKoMsg: 'Ajoute を après 鍵.',
+            styleMsg: 'À l’oral : 鍵忘れちゃった。',
+            tag: 'grammaire_te_shimau'
+          }
+        ]
+      },
+      {
+        id: 'n4-nakereba-naranai', level: 'N4', title: 'Obligation', form: '〜なければならない',
+        rule: 'Exprime une obligation ou une nécessité forte.',
+        examples: [{ jp: '<ruby>明日<rt>あした</rt></ruby>、<ruby>早<rt>はや</rt></ruby>く<ruby>起<rt>お</rt></ruby>きなければなりません。', fr: 'Demain, je dois me lever tôt.' }],
+        trap: 'Part de la base en ない : 起きない → 起きなければならない.',
+        exercises: [
+          {
+            id: 'n4-ob-1', type: 'qcm', typeLabel: 'QCM contextualisé',
+            prompt: '« Je dois rentrer maintenant. » :',
+            choices: ['今帰らなければなりません。', '今帰るなければなりません。', '今帰ってなりません。', '今帰りますなければなりません。'], answer: '今帰らなければなりません。',
+            hint1: 'Base négative de 帰る = 帰らない.',
+            hint2: 'Enlève い et ajoute ければなりません.',
+            explain: '帰らない → 帰らなければなりません.',
+            tag: 'grammaire_obligation'
+          },
+          {
+            id: 'n4-ob-2', type: 'completion', typeLabel: 'Complétion ciblée',
+            prompt: 'Complète : <ruby>宿題<rt>しゅくだい</rt></ruby>をし（　）なりません。',
+            expected: ['なければ', 'なくては'],
+            hint1: 'Part de しない.',
+            hint2: 'し + なければ + なりません.',
+            blocks: ['なければ'],
+            explain: '宿題をしなければなりません。',
+            tag: 'grammaire_obligation'
+          },
+          {
+            id: 'n4-ob-3', type: 'transformation', typeLabel: 'Transformation',
+            prompt: 'Transforme « 早く起きます » en obligation polie.',
+            expected: ['早く起きなければなりません', 'はやくおきなければなりません'],
+            hint1: '起きる → 起きない → 起きなければなりません.',
+            hint2: '早く + 起きなければ + なりません.',
+            blocks: ['早く', '起きなければ', 'なりません', '。'],
+            explain: '早く起きなければなりません。',
+            tag: 'grammaire_obligation'
+          },
+          {
+            id: 'n4-ob-4', type: 'writing', typeLabel: 'Écriture active FR → JP',
+            prompt: 'Traduis : « Demain, je dois me lever tôt. »',
+            expected: ['明日早く起きなければなりません', 'あしたはやくおきなければなりません'],
+            hint1: 'Vocabulaire : 明日 / 早く / 起きる.',
+            hint2: 'Structure : 明日、早く + 起きなければなりません.',
+            blocks: ['明日、', '早く', '起きなければ', 'なりません', '。'],
+            checkGrammar: v => v.includes('なければなら') || v.includes('なくちゃ'),
+            checkParticle: () => true,
+            grammarOkMsg: 'Obligation bien conjuguée.',
+            grammarKoMsg: 'Base en ない + ければなりません.',
+            particleOkMsg: 'Particules OK.',
+            particleKoMsg: '',
+            styleMsg: 'À l’oral : 起きないといけない。',
+            tag: 'grammaire_obligation'
+          }
+        ]
+      },
+      {
+        id: 'n4-soda-yoda', level: 'N4', title: 'Apparence / ouï-dire', form: '〜そうだ / 〜ようだ',
+        rule: 'そうだ (forme en ます) exprime l’apparence visuelle ; 降るそうです exprime un ouï-dire.',
+        examples: [{ jp: '<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>りそうです。', fr: 'On dirait qu’il va pleuvoir.' }],
+        trap: 'Exceptions : いい → よさそう, ない → なさそう.',
+        exercises: [
+          {
+            id: 'n4-so-1', type: 'qcm', typeLabel: 'QCM contextualisé',
+            prompt: 'En voyant les nuages : « On dirait qu’il va pleuvoir. »',
+            choices: ['雨が降りそうです。', '雨が降るそうです。', '雨が降ってそうです。', '雨が降りますそうです。'], answer: '雨が降りそうです。',
+            hint1: 'Apparence visuelle directe = radical en ます + そうです.',
+            hint2: '降ります → 降りそうです.',
+            explain: '降りそうです = impression visuelle.',
+            tag: 'grammaire_soda'
+          },
+          {
+            id: 'n4-so-2', type: 'completion', typeLabel: 'Complétion ciblée',
+            prompt: 'Complète (air délicieux) : おいし（　）です。',
+            expected: ['そう', 'おいしそう'],
+            hint1: 'Adjectif en い sans い + そう.',
+            hint2: 'おいしい → おいしそう.',
+            blocks: ['そう'],
+            explain: 'おいしそうです。',
+            tag: 'grammaire_soda'
+          },
+          {
+            id: 'n4-so-3', type: 'transformation', typeLabel: 'Transformation',
+            prompt: 'Transforme « 雨が降ります » en apparence visuelle.',
+            expected: ['雨が降りそうです', 'あめがふりそうです'],
+            hint1: 'Retire ます et ajoute そうです.',
+            hint2: '雨が + 降りそうです.',
+            blocks: ['雨が', '降りそうです', '。'],
+            explain: '雨が降りそうです。',
+            tag: 'grammaire_soda'
+          },
+          {
+            id: 'n4-so-4', type: 'writing', typeLabel: 'Écriture active FR → JP',
+            prompt: 'Traduis : « On dirait qu’il va pleuvoir. »',
+            expected: ['雨が降りそうです', 'あめがふりそうです'],
+            hint1: 'Vocabulaire : 雨 / 降る.',
+            hint2: 'Structure : 雨が + 降りそうです.',
+            blocks: ['雨が', '降りそうです', '。'],
+            checkGrammar: v => v.includes('降りそう') || v.includes('ふりそう'),
+            checkParticle: v => v.includes('が'),
+            grammarOkMsg: 'Base en ます + そうです exacte.',
+            grammarKoMsg: 'Attendu : 降りそうです.',
+            particleOkMsg: '雨が exact.',
+            particleKoMsg: 'Ajoute が après 雨.',
+            styleMsg: 'Ouï-dire météo : 降るそうです。',
+            tag: 'grammaire_soda'
+          }
+        ]
+      }
+    ];
+
+    // =======================================================================
+    // 3. ÉTAT PERSISTANT (LOCALSTORAGE)
+    // =======================================================================
+    const STORAGE_KEY = 'kimiko_sensei_v4';
+    const PALETTES = [
+      { name: 'Matcha', hex: '#2E6F56' },
+      { name: 'Aizome', hex: '#2C4D75' },
+      { name: 'Torii', hex: '#C84B31' },
+      { name: 'Ume', hex: '#8E4162' },
+      { name: 'Kintsugi', hex: '#B87A1F' },
+    ];
+
+    function defaultState() {
+      const lessonProgress = {};
+      LESSONS.forEach(l => {
+        lessonProgress[l.id] = {
+          started: false,
+          scorePct: 0,
+          attempts: 0,
+          writingValid: false,
+          hadGrammarError: false,
+          usedHint: false,
+          exerciseResults: {} // exId -> { outcome: 'ok'|'partial'|'wrong', assisted: bool }
+        };
+      });
+      return {
+        accent: '#2E6F56',
+        levelTab: 'N5',
+        busyWeek: false,
+        showFurigana: true,
+        lessonProgress,
+        errorTags: {},
+        examHistory: []
+      };
+    }
+
+    let state = loadState();
+
+    // Machine à états de session LEÇON ('idle' | 'playing' | 'summary')
+    let currentSession = {
+      mode: 'idle',
+      lessonId: null,
+      questions: [],
+      index: 0,
+      results: [], // { ex, userValue, evalRes, assisted }
+      hintLevel: 0,
+      currentAnswered: false,
+      selectedQcm: null
+    };
+
+    // Machine à états de session EXAMEN ('setup' | 'playing' | 'summary')
+    let examSession = {
+      mode: 'setup',
+      questions: [],
+      index: 0,
+      results: [],
+      selectedQcm: null,
+      timerId: null,
+      secondsLeft: 0
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const base = defaultState();
+        const merged = { ...base.lessonProgress };
+        if (parsed.lessonProgress) {
+          Object.keys(merged).forEach(id => {
+            if (parsed.lessonProgress[id]) merged[id] = { ...merged[id], ...parsed.lessonProgress[id] };
+          });
+        }
+        return {
+          ...base,
+          ...parsed,
+          lessonProgress: merged,
+          errorTags: parsed.errorTags || {},
+          examHistory: Array.isArray(parsed.examHistory) ? parsed.examHistory : []
+        };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-banner');
+      document.getElementById('toast-text').textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    // =======================================================================
+    // 4. COULEURS D'ACCENT & FURIGANA
+    // =======================================================================
+    function hexToRgb(hex) {
+      const c = hex.replace('#', '');
+      const n = parseInt(c, 16);
+      return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+    }
+    function darkenHex(hex, factor = 0.82) {
+      const { r, g, b } = hexToRgb(hex);
+      const h = v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+      return `#${h(r * factor)}${h(g * factor)}${h(b * factor)}`;
+    }
+    function applyAccentColor(hex) {
+      if (!/^#[0-9A-Fa-f]{6}$/.test(hex)) return;
+      state.accent = hex;
+      const { r, g, b } = hexToRgb(hex);
+      document.documentElement.style.setProperty('--accent', hex);
+      document.documentElement.style.setProperty('--accent-hover', darkenHex(hex, 0.82));
+      document.documentElement.style.setProperty('--accent-soft', `rgba(${r}, ${g}, ${b}, 0.12)`);
+      document.getElementById('custom-color-input').value = hex;
+      document.getElementById('current-hex-label').textContent = hex.toUpperCase();
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', hex);
+      renderPresetButtons();
+      saveState();
+    }
+    function renderPresetButtons() {
+      document.getElementById('preset-colors').innerHTML = PALETTES.map(p => {
+        const active = p.hex.toLowerCase() === state.accent.toLowerCase();
+        return `
+          <button type="button" onclick="applyAccentColor('${p.hex}')" class="flex flex-col items-center gap-1 p-1.5 rounded-xl border ${active ? 'border-ink bg-washi' : 'border-transparent hover:bg-washi'}">
+            <span class="w-6 h-6 rounded-full border border-black/15" style="background:${p.hex}"></span>
+            <span class="text-[10px] font-semibold text-ink">${p.name}</span>
+          </button>`;
+      }).join('');
+    }
+    function togglePaletteDrawer() {
+      document.getElementById('palette-drawer').classList.toggle('drawer-closed');
+    }
+    document.addEventListener('click', e => {
+      const d = document.getElementById('palette-drawer');
+      const b = document.getElementById('btn-palette');
+      if (!d.classList.contains('drawer-closed') && !d.contains(e.target) && !b.contains(e.target)) {
+        d.classList.add('drawer-closed');
+      }
+    });
+
+    function toggleGlobalFurigana() {
+      state.showFurigana = !state.showFurigana;
+      saveState();
+      syncFuriganaUI();
+    }
+    function syncFuriganaUI() {
+      document.body.classList.toggle('hide-furigana', !state.showFurigana);
+      const label = state.showFurigana ? 'ON' : 'OFF';
+      const btn = document.getElementById('global-furigana-btn');
+      if (btn) btn.textContent = `Furigana : ${label}`;
+      document.querySelectorAll('.furi-state').forEach(el => el.textContent = label);
+    }
+
+    // =======================================================================
+    // 5. ÉVALUATION UNIFIÉE & FIABLE DE TOUS LES FORMATS
+    // =======================================================================
+    function evaluateAnswer(ex, rawValue) {
+      const clean = normalizeJp(rawValue);
+      if (ex.type === 'qcm') {
+        const ok = String(rawValue) === String(ex.answer);
+        return {
+          outcome: ok ? 'ok' : 'wrong',
+          grammarOk: ok, particleOk: ok,
+          gMsg: ok ? `Exact ! (${ex.answer})` : `Réponse attendue : ${ex.answer}`,
+          pMsg: ok ? 'Particules et accord validés.' : ex.explain,
+          sMsg: ex.explain,
+          tags: ok ? [] : [ex.tag]
+        };
+      }
+      if (ex.type === 'writing' && typeof ex.checkGrammar === 'function') {
+        const gOk = Boolean(ex.checkGrammar(rawValue));
+        const pOk = typeof ex.checkParticle === 'function' ? Boolean(ex.checkParticle(rawValue)) : true;
+        const outcome = (gOk && pOk) ? 'ok' : (gOk && !pOk ? 'partial' : 'wrong');
+        const tags = [];
+        if (!gOk) tags.push(ex.tag);
+        if (!pOk) tags.push('particule_a_revoir');
+        return {
+          outcome,
+          grammarOk: gOk,
+          particleOk: pOk,
+          gMsg: gOk ? ex.grammarOkMsg : ex.grammarKoMsg,
+          pMsg: pOk ? (ex.particleOkMsg || 'Particules valides.') : (ex.particleKoMsg || 'Particule à vérifier.'),
+          sMsg: ex.styleMsg || ex.explain || '',
+          tags
+        };
+      }
+      // completion & transformation
+      const ok = (ex.expected || []).some(e => normalizeJp(e) === clean);
+      return {
+        outcome: ok ? 'ok' : 'wrong',
+        grammarOk: ok,
+        particleOk: ok,
+        gMsg: ok ? 'Exact !' : `Attendu : ${(ex.expected || [])[0] || ''}`,
+        pMsg: ok ? 'Forme et particules correctes.' : (ex.explain || ''),
+        sMsg: ex.explain || '',
+        tags: ok ? [] : [ex.tag]
+      };
+    }
+
+    // =======================================================================
+    // 6. STATUTS DE LEÇONS & STATS GLOBALES
+    // =======================================================================
+    function getLessonStatus(pr) {
+      if (!pr || pr.attempts === 0) return { label: 'En cours', cls: 'bg-washi text-muted border border-hairline' };
+      if (pr.scorePct >= 90 && !pr.usedHint && pr.writingValid) return { label: 'Solide', cls: 'bg-accentSoft text-accent' };
+      if (pr.scorePct >= 80 && pr.writingValid && !pr.hadGrammarError) return { label: 'Maîtrisée', cls: 'bg-accentSoft text-accent' };
+      if (pr.scorePct >= 60 || pr.hadGrammarError) return { label: 'Fragile', cls: 'bg-amberSoft text-amber' };
+      return { label: 'En cours', cls: 'bg-washi text-muted border border-hairline' };
+    }
+
+    function getLevelStats(level) {
+      const list = LESSONS.filter(l => l.level === level);
+      const avg = list.length ? Math.round(list.reduce((a, l) => a + (state.lessonProgress[l.id]?.scorePct || 0), 0) / list.length) : 0;
+      const valid = list.filter(l => {
+        const st = getLessonStatus(state.lessonProgress[l.id]).label;
+        return st === 'Maîtrisée' || st === 'Solide';
+      }).length;
+      return { avg, valid, total: list.length };
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`tab-${tabId}`).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.classList.toggle('bg-accent', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('text-muted', !active);
+      });
+      if (tabId === 'home') renderHome();
+      if (tabId === 'lessons' && currentSession.mode === 'idle') renderLessonsList();
+      if (tabId === 'exam' && examSession.mode === 'setup') renderExamHistory();
+      if (tabId === 'stats') renderStats();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =======================================================================
+    // 7. ACCUEIL
+    // =======================================================================
+    function renderHome() {
+      const n5 = getLevelStats('N5');
+      const n4 = getLevelStats('N4');
+      document.getElementById('home-n5-pct').textContent = `${n5.avg}%`;
+      document.getElementById('home-n4-pct').textContent = `${n4.avg}%`;
+      document.getElementById('home-n5-bar').style.width = `${n5.avg}%`;
+      document.getElementById('home-n4-bar').style.width = `${n4.avg}%`;
+      document.getElementById('home-n5-solid').textContent = n5.valid;
+      document.getElementById('home-n4-solid').textContent = n4.valid;
+      document.getElementById('tab-n5-pct').textContent = `${n5.avg}%`;
+      document.getElementById('tab-n4-pct').textContent = `${n4.avg}%`;
+      const errCount = Object.values(state.errorTags).reduce((a, b) => a + b, 0);
+      document.getElementById('home-error-count').textContent = errCount;
+
+      let done = 0, writing = 0;
+      LESSONS.forEach(l => {
+        const pr = state.lessonProgress[l.id];
+        if (!pr) return;
+        done += Object.values(pr.exerciseResults || {}).filter(r => r.outcome === 'ok').length;
+        if (pr.writingValid) writing += 1;
+      });
+      document.getElementById('home-stat-done').textContent = done;
+      document.getElementById('home-stat-writing').textContent = writing;
+      document.getElementById('home-stat-exams').textContent = state.examHistory.length;
+      const avgEx = state.examHistory.length
+        ? Math.round(state.examHistory.reduce((a, e) => a + e.pct, 0) / state.examHistory.length) + '%'
+        : '—';
+      document.getElementById('home-stat-avg').textContent = avgEx;
+    }
+
+    function startRecommendedLesson() {
+      const next = LESSONS.find(l => (state.lessonProgress[l.id]?.scorePct || 0) < 80) || LESSONS[0];
+      setLessonLevel(next.level);
+      switchTab('lessons');
+      startLessonSession(next.id, next.exercises);
+    }
+
+    function openFlashErrorReview() {
+      const target = LESSONS.find(l => state.lessonProgress[l.id]?.hadGrammarError) || LESSONS[0];
+      setLessonLevel(target.level);
+      switchTab('lessons');
+      startLessonSession(target.id, target.exercises);
+      showToast('Rattrapage flash lancé');
+    }
+
+    // =======================================================================
+    // 8. LEÇONS & SESSION AVEC ÉCRAN DE FIN (AUCUNE BOUCLE INFINIE)
+    // =======================================================================
+    function setLessonLevel(level) {
+      state.levelTab = level;
+      saveState();
+      renderLessonsList();
+    }
+
+    function renderLessonsList() {
+      const level = state.levelTab;
+      document.getElementById('level-btn-N5').className = `px-4 py-2 rounded-xl text-xs font-bold transition ${level === 'N5' ? 'bg-accent text-white' : 'text-muted'}`;
+      document.getElementById('level-btn-N4').className = `px-4 py-2 rounded-xl text-xs font-bold transition ${level === 'N4' ? 'bg-accent text-white' : 'text-muted'}`;
+
+      const st = getLevelStats(level);
+      document.getElementById('level-summary-card').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-extrabold text-ink">JLPT ${level} : ${st.avg}% d'accomplissement</h3>
+            <p class="text-xs text-muted">${st.valid} / ${st.total} leçons maîtrisées ou solides</p>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-accentSoft text-accent">${st.total * 4} exercices</span>
+        </div>
+        <div class="h-3 rounded-full bg-washi overflow-hidden border border-hairline">
+          <div class="h-full bg-accent transition-all duration-300" style="width:${st.avg}%"></div>
+        </div>`;
+
+      const list = LESSONS.filter(l => l.level === level);
+      document.getElementById('lessons-grid').innerHTML = list.map(l => {
+        const pr = state.lessonProgress[l.id];
+        const status = getLessonStatus(pr);
+        const doneCount = Object.keys(pr.exerciseResults || {}).length;
+        return `
+          <article class="bg-paper rounded-3xl p-5 border border-hairline shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-bold text-muted">${l.level} • ${doneCount}/${l.exercises.length} faits</span>
+                  <h4 class="text-base font-extrabold text-ink">${l.title}</h4>
+                  <p class="text-sm font-jp font-semibold text-accent">${l.form}</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold ${status.cls}">${status.label}</span>
+              </div>
+              <p class="text-xs text-muted leading-relaxed">${l.rule}</p>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1"><span>Score</span><span>${pr.scorePct}%</span></div>
+                <div class="h-2 rounded-full bg-washi overflow-hidden border border-hairline"><div class="h-full bg-accent" style="width:${pr.scorePct}%"></div></div>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="openLessonSheet('${l.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-washi border border-hairline text-xs font-bold hover:bg-accentSoft transition">Fiche leçon</button>
+              <button type="button" onclick="startLessonSession('${l.id}')" class="btn-accent flex-1 py-2.5 px-3 rounded-xl text-xs font-bold active:scale-[0.98]">Exercices (4)</button>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    function openLessonSheet(lessonId) {
+      const l = LESSONS.find(x => x.id === lessonId);
+      if (!l) return;
+      document.getElementById('sheet-level').textContent = `JLPT ${l.level}`;
+      document.getElementById('sheet-title').textContent = l.title;
+      document.getElementById('sheet-form').textContent = l.form;
+      document.getElementById('sheet-rule').textContent = l.rule;
+      document.getElementById('sheet-trap').textContent = l.trap;
+      document.getElementById('sheet-examples').innerHTML = l.examples.map(ex => `
+        <div class="rounded-2xl bg-washi p-3 border border-hairline">
+          <p class="font-jp text-sm font-semibold text-ink">${ex.jp}</p>
+          <p class="text-xs text-muted mt-0.5">${ex.fr}</p>
+        </div>`).join('');
+      document.getElementById('sheet-start-btn').onclick = () => { closeLessonSheet(); startLessonSession(l.id); };
+      document.getElementById('lesson-sheet-modal').classList.remove('hidden');
+    }
+    function closeLessonSheet() {
+      document.getElementById('lesson-sheet-modal').classList.add('hidden');
+    }
+
+    function returnToLessonsList() {
+      currentSession.mode = 'idle';
+      document.getElementById('lesson-playing-view').classList.add('hidden');
+      document.getElementById('lesson-summary-view').classList.add('hidden');
+      document.getElementById('lessons-list-view').classList.remove('hidden');
+      renderLessonsList();
+      renderHome();
+    }
+
+    function startLessonSession(lessonId, customQuestions = null) {
+      const lesson = LESSONS.find(l => l.id === lessonId);
+      if (!lesson) return;
+      currentSession = {
+        mode: 'playing',
+        lessonId,
+        questions: customQuestions ? [...customQuestions] : [...lesson.exercises],
+        index: 0,
+        results: [],
+        hintLevel: 0,
+        currentAnswered: false,
+        selectedQcm: null
+      };
+      document.getElementById('lessons-list-view').classList.add('hidden');
+      document.getElementById('lesson-summary-view').classList.add('hidden');
+      document.getElementById('lesson-playing-view').classList.remove('hidden');
+      renderCurrentLessonQuestion();
+    }
+
+    function renderCurrentLessonQuestion() {
+      const lesson = LESSONS.find(l => l.id === currentSession.lessonId);
+      const ex = currentSession.questions[currentSession.index];
+      const total = currentSession.questions.length;
+
+      currentSession.hintLevel = 0;
+      currentSession.currentAnswered = false;
+      currentSession.selectedQcm = null;
+
+      document.getElementById('lp-meta').textContent = `JLPT ${lesson.level} • ${lesson.form}`;
+      document.getElementById('lp-title').textContent = lesson.title;
+      document.getElementById('lp-progress-badge').textContent = `${currentSession.index + 1} / ${total}`;
+      document.getElementById('lp-progress-bar').style.width = `${Math.round(((currentSession.index + 1) / total) * 100)}%`;
+      document.getElementById('lp-ex-type').textContent = ex.typeLabel;
+      document.getElementById('lp-ex-prompt').innerHTML = ex.prompt;
+      document.getElementById('lp-ex-sub').textContent = ex.type === 'qcm'
+        ? 'Sélectionne la bonne option puis clique sur « Valider et corriger ».'
+        : 'Écris ta réponse en japonais puis clique sur « Valider et corriger ».';
+
+      // Clear inline error & reset buttons
+      const errEl = document.getElementById('lp-inline-error');
+      errEl.classList.add('hidden');
+      errEl.textContent = '';
+
+      document.getElementById('lp-validate-btn').disabled = false;
+      document.getElementById('lp-validate-btn').classList.remove('hidden');
+      const nextBtn = document.getElementById('lp-next-btn');
+      nextBtn.classList.add('hidden');
+      nextBtn.textContent = currentSession.index === total - 1 ? 'Voir le bilan de fin →' : 'Question suivante →';
+
+      // Indices STRICTEMENT MASQUÉS par défaut
+      document.getElementById('lp-assisted-badge').classList.add('hidden');
+      document.getElementById('lp-hint-box').classList.add('hidden');
+      document.getElementById('lp-hint-1').classList.add('hidden');
+      document.getElementById('lp-hint-2').classList.add('hidden');
+      const hintBtn = document.getElementById('lp-hint-btn');
+      hintBtn.disabled = false;
+      hintBtn.textContent = 'Voir un indice (1/2)';
+
+      // QCM vs Saisie
+      const qcmBox = document.getElementById('lp-qcm-container');
+      const inputBox = document.getElementById('lp-input-container');
+      if (ex.type === 'qcm') {
+        qcmBox.classList.remove('hidden');
+        inputBox.classList.add('hidden');
+        qcmBox.innerHTML = ex.choices.map((c, i) => `
+          <button type="button" data-choice="${escapeHtml(c)}" onclick="selectLessonQcm(this)" class="lp-qcm-btn w-full text-left px-4 py-3 rounded-2xl bg-washi border border-hairline font-jp text-sm font-semibold hover:border-accent transition">
+            ${String.fromCharCode(65 + i)}. ${escapeHtml(c)}
+          </button>`).join('');
+      } else {
+        qcmBox.classList.add('hidden');
+        inputBox.classList.remove('hidden');
+        document.getElementById('lp-answer-input').value = '';
+      }
+
+      // Reset correction panel
+      document.getElementById('lp-summary-badge').textContent = 'En attente';
+      document.getElementById('lp-summary-badge').className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-washi text-muted';
+      document.getElementById('lp-layer-1').className = 'rounded-2xl p-3 border border-hairline bg-washi text-xs leading-relaxed text-muted';
+      document.getElementById('lp-layer-1').innerHTML = '<strong>1. Grammaire :</strong> En attente de validation.';
+      document.getElementById('lp-layer-2').className = 'rounded-2xl p-3 border border-hairline bg-washi text-xs leading-relaxed text-muted';
+      document.getElementById('lp-layer-2').innerHTML = '<strong>2. Particules :</strong> En attente de validation.';
+      document.getElementById('lp-layer-3').className = 'rounded-2xl p-3 border border-hairline bg-washi text-xs leading-relaxed text-muted';
+      document.getElementById('lp-layer-3').innerHTML = '<strong>3. Style :</strong> En attente de validation.';
+      document.getElementById('lp-tags-row').innerHTML = '';
+    }
+
+    function selectLessonQcm(btn) {
+      if (currentSession.currentAnswered) return;
+      currentSession.selectedQcm = btn.dataset.choice;
+      document.querySelectorAll('.lp-qcm-btn').forEach(b => b.classList.remove('border-accent', 'bg-accentSoft'));
+      btn.classList.add('border-accent', 'bg-accentSoft');
+      document.getElementById('lp-inline-error').classList.add('hidden');
+    }
+
+    function revealNextHint() {
+      const ex = currentSession.questions[currentSession.index];
+      currentSession.hintLevel += 1;
+      document.getElementById('lp-hint-box').classList.remove('hidden');
+      document.getElementById('lp-assisted-badge').classList.remove('hidden');
+
+      if (currentSession.hintLevel === 1) {
+        const h1 = document.getElementById('lp-hint-1');
+        h1.textContent = `Indice léger : ${ex.hint1}`;
+        h1.classList.remove('hidden');
+        document.getElementById('lp-hint-btn').textContent = 'Voir la structure (2/2)';
+      } else {
+        const h2 = document.getElementById('lp-hint-2');
+        document.getElementById('lp-hint-2-text').textContent = `Structure attendue : ${ex.hint2}`;
+        const wrap = document.getElementById('lp-rescue-blocks');
+        if (ex.blocks && ex.type !== 'qcm') {
+          wrap.innerHTML = ex.blocks.map(b => `
+            <button type="button" onclick="appendBlockToInput('${escapeHtml(b)}')" class="px-2.5 py-1 rounded-lg bg-washi border border-hairline font-jp text-xs font-semibold hover:border-accent">${escapeHtml(b)}</button>`).join('');
+        } else {
+          wrap.innerHTML = '';
+        }
+        h2.classList.remove('hidden');
+        const btn = document.getElementById('lp-hint-btn');
+        btn.textContent = 'Indices affichés';
+        btn.disabled = true;
+      }
+    }
+
+    function appendBlockToInput(block) {
+      const inp = document.getElementById('lp-answer-input');
+      inp.value += block;
+      inp.focus();
+    }
+
+    function validateLessonExercise() {
+      if (currentSession.currentAnswered) return;
+      const ex = currentSession.questions[currentSession.index];
+      const errEl = document.getElementById('lp-inline-error');
+
+      const userValue = ex.type === 'qcm'
+        ? currentSession.selectedQcm
+        : document.getElementById('lp-answer-input').value;
+
+      if (!userValue || normalizeJp(userValue) === '') {
+        errEl.textContent = ex.type === 'qcm'
+          ? 'Sélectionne d’abord une réponse avant de valider.'
+          : 'Écris d’abord une réponse en japonais avant de valider.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+
+      const evalRes = evaluateAnswer(ex, userValue);
+      const assisted = currentSession.hintLevel > 0;
+      currentSession.currentAnswered = true;
+      currentSession.results.push({ ex, userValue, evalRes, assisted });
+
+      // Mise à jour persistance
+      const pr = state.lessonProgress[currentSession.lessonId];
+      pr.attempts += 1;
+      pr.started = true;
+      if (ex.type === 'writing' && evalRes.outcome === 'ok') pr.writingValid = true;
+      if (!evalRes.grammarOk) pr.hadGrammarError = true;
+      if (assisted) pr.usedHint = true;
+      pr.exerciseResults[ex.id] = { outcome: evalRes.outcome, assisted };
+
+      evalRes.tags.forEach(t => state.errorTags[t] = (state.errorTags[t] || 0) + 1);
+
+      const lesson = LESSONS.find(l => l.id === currentSession.lessonId);
+      const resArr = Object.values(pr.exerciseResults);
+      const okCount = resArr.filter(r => r.outcome === 'ok').length;
+      const partialCount = resArr.filter(r => r.outcome === 'partial').length;
+      pr.scorePct = Math.round(((okCount + partialCount * 0.5) / lesson.exercises.length) * 100);
+      saveState();
+
+      // Afficher la correction par couches
+      const badge = document.getElementById('lp-summary-badge');
+      badge.textContent = evalRes.outcome === 'ok'
+        ? (assisted ? 'Validé (assisté)' : 'Validé')
+        : (evalRes.outcome === 'partial' ? 'Partiel' : 'À revoir');
+      badge.className = `px-2.5 py-0.5 rounded-full text-xs font-bold ${
+        evalRes.outcome === 'ok'
+          ? (assisted ? 'bg-amberSoft text-amber' : 'bg-accentSoft text-accent')
+          : (evalRes.outcome === 'partial' ? 'bg-amberSoft text-amber' : 'bg-vermilionSoft text-vermilion')
+      }`;
+
+      const l1 = document.getElementById('lp-layer-1');
+      l1.className = `rounded-2xl p-3 border text-xs leading-relaxed ${evalRes.grammarOk ? 'bg-accentSoft/70 border-accent/25 text-ink' : 'bg-vermilionSoft/80 border-vermilion/25 text-ink'}`;
+      l1.innerHTML = `<strong>1. Grammaire :</strong> ${escapeHtml(evalRes.gMsg)}`;
+
+      const l2 = document.getElementById('lp-layer-2');
+      l2.className = `rounded-2xl p-3 border text-xs leading-relaxed ${evalRes.particleOk ? 'bg-accentSoft/70 border-accent/25 text-ink' : 'bg-amberSoft/80 border-amber/30 text-ink'}`;
+      l2.innerHTML = `<strong>2. Particules :</strong> ${escapeHtml(evalRes.pMsg)}`;
+
+      const l3 = document.getElementById('lp-layer-3');
+      l3.className = 'rounded-2xl p-3 border border-hairline bg-washi text-xs leading-relaxed text-ink';
+      l3.innerHTML = `<strong>3. Style :</strong> ${escapeHtml(evalRes.sMsg)}`;
+
+      document.getElementById('lp-tags-row').innerHTML = evalRes.tags.length
+        ? evalRes.tags.map(t => `<span class="px-2.5 py-1 rounded-full bg-vermilionSoft text-vermilion text-[11px] font-bold">#${escapeHtml(t)}</span>`).join('')
+        : '<span class="px-2.5 py-1 rounded-full bg-accentSoft text-accent text-[11px] font-bold">Aucune erreur</span>';
+
+      // Désactiver valider & afficher Suivante / Bilan
+      document.getElementById('lp-validate-btn').disabled = true;
+      document.getElementById('lp-next-btn').classList.remove('hidden');
+    }
+
+    function advanceLessonSession() {
+      if (currentSession.index < currentSession.questions.length - 1) {
+        currentSession.index += 1;
+        renderCurrentLessonQuestion();
+      } else {
+        showLessonSummary();
+      }
+    }
+
+    function showLessonSummary() {
+      currentSession.mode = 'summary';
+      document.getElementById('lesson-playing-view').classList.add('hidden');
+      const wrap = document.getElementById('lesson-summary-view');
+      wrap.classList.remove('hidden');
+
+      const lesson = LESSONS.find(l => l.id === currentSession.lessonId);
+      const pr = state.lessonProgress[lesson.id];
+      const status = getLessonStatus(pr);
+
+      const total = currentSession.results.length;
+      const okCount = currentSession.results.filter(r => r.evalRes.outcome === 'ok').length;
+      const partialCount = currentSession.results.filter(r => r.evalRes.outcome === 'partial').length;
+      const wrongCount = currentSession.results.filter(r => r.evalRes.outcome === 'wrong').length;
+      const assistedCount = currentSession.results.filter(r => r.assisted).length;
+      const sessionPct = total ? Math.round(((okCount + partialCount * 0.5) / total) * 100) : 0;
+
+      const wrongItems = currentSession.results.filter(r => r.evalRes.outcome !== 'ok');
+
+      wrap.innerHTML = `
+        <div class="bg-paper rounded-3xl p-5 sm:p-6 border border-hairline shadow-sm space-y-5">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-accent">Bilan de la session • ${lesson.level}</span>
+              <h2 class="text-2xl font-extrabold text-ink mt-1">${lesson.title} — ${sessionPct}%</h2>
+              <p class="text-sm text-muted mt-0.5">Nouveau statut de la leçon :</p>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full text-sm font-bold ${status.cls}">${status.label}</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="rounded-2xl bg-accentSoft/60 p-3.5 border border-accent/20 text-center">
+              <p class="text-xl font-extrabold text-accent">${okCount}</p>
+              <p class="text-[11px] font-semibold text-ink">Bonnes réponses</p>
+            </div>
+            <div class="rounded-2xl bg-amberSoft/70 p-3.5 border border-amber/25 text-center">
+              <p class="text-xl font-extrabold text-amber">${partialCount}</p>
+              <p class="text-[11px] font-semibold text-ink">Partielles</p>
+            </div>
+            <div class="rounded-2xl bg-vermilionSoft/80 p-3.5 border border-vermilion/25 text-center">
+              <p class="text-xl font-extrabold text-vermilion">${wrongCount}</p>
+              <p class="text-[11px] font-semibold text-ink">Erreurs</p>
+            </div>
+            <div class="rounded-2xl bg-washi p-3.5 border border-hairline text-center">
+              <p class="text-xl font-extrabold text-ink">${assistedCount}</p>
+              <p class="text-[11px] font-semibold text-muted">Essais assistés</p>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <h3 class="text-sm font-bold text-ink">Détail par couche &amp; erreurs détectées</h3>
+            ${wrongItems.length
+              ? wrongItems.map(item => `
+                <div class="rounded-2xl bg-washi p-3.5 border border-hairline text-xs space-y-1">
+                  <p class="font-bold text-ink">${item.ex.typeLabel}</p>
+                  <p class="font-jp text-ink">Ta réponse : ${escapeHtml(item.userValue)}</p>
+                  <p class="text-vermilion"><strong>Grammaire :</strong> ${escapeHtml(item.evalRes.gMsg)}</p>
+                  <p class="text-amber"><strong>Particules :</strong> ${escapeHtml(item.evalRes.pMsg)}</p>
+                  <div class="flex flex-wrap gap-1 pt-1">
+                    ${item.evalRes.tags.map(t => `<span class="px-2 py-0.5 rounded-full bg-vermilionSoft text-vermilion text-[10px] font-bold">#${escapeHtml(t)}</span>`).join('')}
+                  </div>
+                </div>`).join('')
+              : '<p class="text-xs font-semibold text-accent bg-accentSoft/60 rounded-2xl p-3.5">Aucune erreur sur cette série ! Excellent travail.</p>'}
+          </div>
+
+          <div class="flex flex-wrap gap-2.5 pt-2">
+            ${wrongItems.length ? `<button type="button" onclick="retryLessonErrors()" class="btn-accent px-5 py-3 rounded-2xl text-xs font-bold">Revoir les erreurs (${wrongItems.length})</button>` : ''}
+            <button type="button" onclick="startLessonSession('${lesson.id}')" class="px-5 py-3 rounded-2xl bg-washi border border-hairline text-xs font-bold hover:bg-accentSoft">Recommencer</button>
+            <button type="button" onclick="returnToLessonsList()" class="px-5 py-3 rounded-2xl bg-ink text-white text-xs font-bold hover:opacity-90">Retour aux leçons</button>
+          </div>
+        </div>`;
+
+      renderHome();
+    }
+
+    function retryLessonErrors() {
+      const wrongQs = currentSession.results
+        .filter(r => r.evalRes.outcome !== 'ok')
+        .map(r => r.ex);
+      if (!wrongQs.length) return;
+      startLessonSession(currentSession.lessonId, wrongQs);
+    }
+
+    // =======================================================================
+    // 9. EXAMEN ALÉATOIRE + ÉCRAN DE FIN (SUMMARY)
+    // =======================================================================
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function showExamSetup() {
+      clearInterval(examSession.timerId);
+      examSession.mode = 'setup';
+      document.getElementById('exam-playing-view').classList.add('hidden');
+      document.getElementById('exam-summary-view').classList.add('hidden');
+      document.getElementById('exam-setup-view').classList.remove('hidden');
+      renderExamHistory();
+    }
+
+    function renderExamHistory() {
+      const wrap = document.getElementById('exam-history-list');
+      if (!state.examHistory.length) {
+        wrap.innerHTML = '<p class="text-xs text-muted">Aucun examen terminé pour le moment.</p>';
+        return;
+      }
+      wrap.innerHTML = state.examHistory.slice().reverse().slice(0, 6).map(h => `
+        <div class="rounded-2xl bg-washi p-3 border border-hairline flex items-center justify-between text-xs">
+          <span><strong>${h.date}</strong> • ${h.scope} • ${h.correct}/${h.total}</span>
+          <span class="px-2.5 py-0.5 rounded-full font-bold ${h.pct >= 80 ? 'bg-accentSoft text-accent' : h.pct >= 60 ? 'bg-amberSoft text-amber' : 'bg-vermilionSoft text-vermilion'}">${h.pct}%</span>
+        </div>`).join('');
+    }
+
+    function startExamSession(customQuestions = null) {
+      const scope = document.getElementById('exam-scope').value;
+      const count = parseInt(document.getElementById('exam-count').value, 10);
+      const useTimer = document.getElementById('exam-timer-toggle').checked;
+
+      let pool = [];
+      if (customQuestions) {
+        pool = customQuestions;
+      } else {
+        let lessons = LESSONS;
+        if (scope === 'N5') lessons = LESSONS.filter(l => l.level === 'N5');
+        else if (scope === 'N4') lessons = LESSONS.filter(l => l.level === 'N4');
+        else if (scope === 'SEEN') {
+          const seen = LESSONS.filter(l => state.lessonProgress[l.id]?.started);
+          lessons = seen.length > 0 ? seen : LESSONS;
+        }
+        lessons.forEach(l => {
+          l.exercises.forEach(ex => {
+            const copy = { ...ex, level: l.level, lessonTitle: l.title };
+            if (copy.type === 'qcm' && copy.choices) copy.choices = shuffleArray(copy.choices);
+            pool.push(copy);
+          });
+        });
+        pool = shuffleArray(pool).slice(0, Math.min(count, pool.length));
+      }
+
+      examSession = {
+        mode: 'playing',
+        questions: pool,
+        index: 0,
+        results: [],
+        selectedQcm: null,
+        timerId: null,
+        secondsLeft: useTimer ? pool.length * 60 : 0
+      };
+
+      document.getElementById('exam-setup-view').classList.add('hidden');
+      document.getElementById('exam-summary-view').classList.add('hidden');
+      document.getElementById('exam-playing-view').classList.remove('hidden');
+
+      const timerEl = document.getElementById('ex-timer-display');
+      if (useTimer) {
+        timerEl.classList.remove('hidden');
+        updateExamTimer();
+        examSession.timerId = setInterval(() => {
+          examSession.secondsLeft -= 1;
+          updateExamTimer();
+          if (examSession.secondsLeft <= 0) {
+            clearInterval(examSession.timerId);
+            finishExamSession();
+          }
+        }, 1000);
+      } else {
+        timerEl.classList.add('hidden');
+      }
+
+      renderExamQuestion();
+    }
+
+    function updateExamTimer() {
+      const m = String(Math.floor(Math.max(0, examSession.secondsLeft) / 60)).padStart(2, '0');
+      const s = String(Math.max(0, examSession.secondsLeft) % 60).padStart(2, '0');
+      document.getElementById('ex-timer-display').textContent = `${m}:${s}`;
+    }
+
+    function renderExamQuestion() {
+      const q = examSession.questions[examSession.index];
+      const total = examSession.questions.length;
+      examSession.selectedQcm = null;
+
+      document.getElementById('ex-progress-label').textContent = `${examSession.index + 1} / ${total}`;
+      document.getElementById('ex-progress-bar').style.width = `${Math.round(((examSession.index + 1) / total) * 100)}%`;
+      document.getElementById('ex-q-level').textContent = q.level;
+      document.getElementById('ex-q-type').textContent = q.typeLabel;
+      document.getElementById('ex-q-prompt').innerHTML = q.prompt;
+      document.getElementById('ex-lesson-tag').textContent = q.lessonTitle;
+      document.getElementById('ex-inline-error').classList.add('hidden');
+      document.getElementById('ex-validate-btn').textContent = examSession.index === total - 1 ? 'Valider et terminer' : 'Valider et corriger';
+
+      const qcmBox = document.getElementById('ex-qcm-box');
+      const writeBox = document.getElementById('ex-write-box');
+      if (q.type === 'qcm') {
+        qcmBox.classList.remove('hidden');
+        writeBox.classList.add('hidden');
+        qcmBox.innerHTML = q.choices.map((c, i) => `
+          <button type="button" data-choice="${escapeHtml(c)}" onclick="selectExamQcm(this)" class="ex-qcm-btn w-full text-left px-4 py-3 rounded-2xl bg-washi border border-hairline font-jp text-sm font-semibold hover:border-accent transition">
+            ${String.fromCharCode(65 + i)}. ${escapeHtml(c)}
+          </button>`).join('');
+      } else {
+        qcmBox.classList.add('hidden');
+        writeBox.classList.remove('hidden');
+        document.getElementById('ex-answer-input').value = '';
+      }
+    }
+
+    function selectExamQcm(btn) {
+      examSession.selectedQcm = btn.dataset.choice;
+      document.querySelectorAll('.ex-qcm-btn').forEach(b => b.classList.remove('border-accent', 'bg-accentSoft'));
+      btn.classList.add('border-accent', 'bg-accentSoft');
+      document.getElementById('ex-inline-error').classList.add('hidden');
+    }
+
+    function validateExamQuestion() {
+      const q = examSession.questions[examSession.index];
+      const errEl = document.getElementById('ex-inline-error');
+      const val = q.type === 'qcm' ? examSession.selectedQcm : document.getElementById('ex-answer-input').value;
+
+      if (!val || normalizeJp(val) === '') {
+        errEl.textContent = q.type === 'qcm'
+          ? 'Sélectionne une réponse avant de valider.'
+          : 'Écris une réponse en japonais avant de valider.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const evalRes = evaluateAnswer(q, val);
+      examSession.results.push({ q, userValue: val, evalRes });
+      evalRes.tags.forEach(t => state.errorTags[t] = (state.errorTags[t] || 0) + 1);
+
+      if (examSession.index < examSession.questions.length - 1) {
+        examSession.index += 1;
+        renderExamQuestion();
+      } else {
+        finishExamSession();
+      }
+    }
+
+    function finishExamSession() {
+      clearInterval(examSession.timerId);
+      examSession.mode = 'summary';
+
+      const total = examSession.results.length;
+      const okCount = examSession.results.filter(r => r.evalRes.outcome === 'ok').length;
+      const partialCount = examSession.results.filter(r => r.evalRes.outcome === 'partial').length;
+      const wrongCount = examSession.results.filter(r => r.evalRes.outcome === 'wrong').length;
+      const pct = total ? Math.round(((okCount + partialCount * 0.5) / total) * 100) : 0;
+
+      state.examHistory.push({
+        date: new Date().toLocaleDateString('fr-FR'),
+        scope: document.getElementById('exam-scope').value,
+        total, correct: okCount, pct
+      });
+      if (state.examHistory.length > 25) state.examHistory.shift();
+      saveState();
+
+      document.getElementById('exam-playing-view').classList.add('hidden');
+      const wrap = document.getElementById('exam-summary-view');
+      wrap.classList.remove('hidden');
+
+      const wrongItems = examSession.results.filter(r => r.evalRes.outcome !== 'ok');
+
+      wrap.innerHTML = `
+        <div class="bg-paper rounded-3xl p-5 sm:p-6 border border-hairline shadow-sm space-y-5">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-accent">Rapport d'examen</span>
+              <h2 class="text-2xl font-extrabold text-ink mt-1">Score final : ${pct}%</h2>
+              <p class="text-sm text-muted mt-0.5">${okCount} bonnes • ${partialCount} partielles • ${wrongCount} erreurs sur ${total}</p>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full text-sm font-bold ${pct >= 80 ? 'bg-accentSoft text-accent' : pct >= 60 ? 'bg-amberSoft text-amber' : 'bg-vermilionSoft text-vermilion'}">
+              ${pct >= 80 ? 'Maîtrisé' : pct >= 60 ? 'Fragile' : 'À revoir'}
+            </span>
+          </div>
+
+          <div class="space-y-2.5">
+            <h3 class="text-sm font-bold text-ink">Erreurs par couche</h3>
+            ${wrongItems.length
+              ? wrongItems.map(item => `
+                <div class="rounded-2xl bg-washi p-3.5 border border-hairline text-xs space-y-1">
+                  <p class="font-bold text-ink">${item.q.level} • ${item.q.lessonTitle} (${item.q.typeLabel})</p>
+                  <p class="font-jp">Ta réponse : ${escapeHtml(item.userValue)}</p>
+                  <p class="text-vermilion"><strong>Grammaire :</strong> ${escapeHtml(item.evalRes.gMsg)}</p>
+                  <p class="text-amber"><strong>Particules :</strong> ${escapeHtml(item.evalRes.pMsg)}</p>
+                </div>`).join('')
+              : '<p class="text-xs font-semibold text-accent bg-accentSoft/60 rounded-2xl p-3.5">Aucune erreur ! Bravo.</p>'}
+          </div>
+
+          <div class="flex flex-wrap gap-2.5 pt-2">
+            ${wrongItems.length ? `<button type="button" onclick="retryExamErrors()" class="btn-accent px-5 py-3 rounded-2xl text-xs font-bold">Revoir les erreurs (${wrongItems.length})</button>` : ''}
+            <button type="button" onclick="startExamSession()" class="px-5 py-3 rounded-2xl bg-washi border border-hairline text-xs font-bold hover:bg-accentSoft">Nouveau tirage</button>
+            <button type="button" onclick="showExamSetup()" class="px-5 py-3 rounded-2xl bg-ink text-white text-xs font-bold hover:opacity-90">Retour aux examens</button>
+          </div>
+        </div>`;
+
+      renderHome();
+    }
+
+    function retryExamErrors() {
+      const qs = examSession.results.filter(r => r.evalRes.outcome !== 'ok').map(r => r.q);
+      if (!qs.length) return;
+      startExamSession(qs);
+    }
+
+    // =======================================================================
+    // 10. CALENDRIER & STATS SVG
+    // =======================================================================
+    const MILESTONES = [
+      { period: 'Jan – Fév', title: 'Fondations N5', normal: '6 leçons N5 + 24 exercices variés', busy: 'Rappels particules + 1 leçon / sem.' },
+      { period: 'Mars', title: 'Consolidation N5', normal: 'Écriture active N5 + examen blanc N5', busy: 'Tags fragiles N5 uniquement' },
+      { period: 'Avril', title: 'Grammaire N4 (bloc 1)', normal: '〜たことがある, 〜たほうがいい, 〜ようになる', busy: '2 fiches N4 + rattrapage flash' },
+      { period: 'Mai', title: 'Grammaire N4 (bloc 2)', normal: '〜てしまう, 〜なければならない, 〜そうだ', busy: 'Révision SRS prioritaire' },
+      { period: 'Juin', title: 'Examens blancs', normal: 'Examens aléatoires Mixte N5/N4', busy: '1 examen court / semaine' },
+      { period: 'Juillet', title: 'Jour J JLPT', normal: 'Zéro nouvelle règle, révision légère', busy: 'Repos & rappels courts' },
+    ];
+
+    function toggleBusyWeek(checked) {
+      state.busyWeek = checked;
+      saveState();
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      document.getElementById('busy-week-checkbox').checked = state.busyWeek;
+      document.getElementById('cal-subtitle').textContent = state.busyWeek
+        ? 'Semaine chargée • Priorité aux rappels et erreurs'
+        : 'Rythme normal • 5 nouveaux points / semaine';
+      document.getElementById('timeline-list').innerHTML = MILESTONES.map(m => `
+        <div class="bg-paper rounded-3xl p-5 border border-hairline shadow-sm space-y-1.5">
+          <span class="text-xs font-bold text-accent">${m.period}</span>
+          <h4 class="text-base font-extrabold text-ink">${m.title}</h4>
+          <p class="text-xs text-muted leading-relaxed">${state.busyWeek ? m.busy : m.normal}</p>
+        </div>`).join('');
+    }
+
+    function renderStats() {
+      let qcmOk = 0, qcmTotal = 0, wOk = 0, wTotal = 0;
+      LESSONS.forEach(l => {
+        const pr = state.lessonProgress[l.id];
+        l.exercises.forEach(ex => {
+          const r = pr?.exerciseResults?.[ex.id];
+          if (!r) return;
+          if (ex.type === 'qcm') { qcmTotal++; if (r.outcome === 'ok') qcmOk++; }
+          else { wTotal++; if (r.outcome === 'ok') wOk++; }
+        });
+      });
+      const qcmPct = qcmTotal ? Math.round((qcmOk / qcmTotal) * 100) : 0;
+      const wPct = wTotal ? Math.round((wOk / wTotal) * 100) : 0;
+
+      document.getElementById('stats-qcm-vs-writing').innerHTML = `
+        <div class="space-y-3 pt-1">
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1"><span>Reconnaissance (QCM)</span><span>${qcmPct}% (${qcmOk}/${qcmTotal})</span></div>
+            <div class="h-3 rounded-full bg-washi border border-hairline overflow-hidden"><div class="h-full bg-accent" style="width:${qcmPct}%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1"><span>Production (Écriture / Transfo.)</span><span>${wPct}% (${wOk}/${wTotal})</span></div>
+            <div class="h-3 rounded-full bg-washi border border-hairline overflow-hidden"><div class="h-full bg-amber" style="width:${wPct}%"></div></div>
+          </div>
+        </div>`;
+
+      const vals = state.examHistory.map(e => e.pct);
+      const chartEl = document.getElementById('stats-exam-chart');
+      if (!vals.length) {
+        chartEl.innerHTML = '<p class="text-xs text-muted py-6">Termine un examen aléatoire pour afficher la courbe.</p>';
+      } else {
+        const w = 360, h = 120, pad = 20;
+        const pts = vals.map((v, i) => {
+          const x = pad + (i / Math.max(1, vals.length - 1)) * (w - pad * 2);
+          const y = h - pad - (v / 100) * (h - pad * 2);
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(' ');
+        chartEl.innerHTML = `
+          <svg viewBox="0 0 ${w} ${h}" class="w-full h-28">
+            <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="#e6dfd3" />
+            <polyline fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
+            ${vals.map((v, i) => {
+              const x = pad + (i / Math.max(1, vals.length - 1)) * (w - pad * 2);
+              const y = h - pad - (v / 100) * (h - pad * 2);
+              return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="var(--accent)" />`;
+            }).join('')}
+          </svg>`;
+      }
+
+      const entries = Object.entries(state.errorTags).sort((a, b) => b[1] - a[1]);
+      const tagsWrap = document.getElementById('stats-error-tags');
+      if (!entries.length) {
+        tagsWrap.innerHTML = '<p class="text-xs text-muted">Aucune erreur enregistrée pour le moment.</p>';
+      } else {
+        const max = entries[0][1];
+        tagsWrap.innerHTML = entries.map(([t, c]) => `
+          <div class="rounded-2xl bg-washi p-3.5 border border-hairline space-y-1.5">
+            <div class="flex justify-between text-xs font-bold"><span class="font-mono text-vermilion">#${escapeHtml(t)}</span><span>×${c}</span></div>
+            <div class="h-2 rounded-full bg-paper overflow-hidden"><div class="h-full bg-vermilion" style="width:${Math.round((c / max) * 100)}%"></div></div>
+          </div>`).join('');
+      }
+
+      const histWrap = document.getElementById('stats-exam-history');
+      histWrap.innerHTML = state.examHistory.length
+        ? state.examHistory.slice().reverse().map(h => `
+            <div class="rounded-2xl bg-washi p-3 border border-hairline flex items-center justify-between text-xs">
+              <span><strong>${h.date}</strong> • ${h.scope} • ${h.correct}/${h.total}</span>
+              <span class="font-bold ${h.pct >= 80 ? 'text-accent' : 'text-vermilion'}">${h.pct}%</span>
+            </div>`).join('')
+        : '<p class="text-xs text-muted">Aucun examen dans l’historique.</p>';
+    }
+
+    // =======================================================================
+    // 11. BACKUP JSON & INITIALISATION
+    // =======================================================================
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kimiko-sensei-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Sauvegarde JSON exportée');
+    }
+
+    function importBackupJson(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          state = { ...defaultState(), ...parsed };
+          saveState();
+          applyAccentColor(state.accent);
+          syncFuriganaUI();
+          renderHome();
+          renderLessonsList();
+          renderCalendar();
+          renderStats();
+          showToast('Sauvegarde JSON importée');
+        } catch (e) {
+          showToast('Fichier JSON invalide');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAllProgress() {
+      state = defaultState();
+      saveState();
+      applyAccentColor(state.accent);
+      syncFuriganaUI();
+      renderHome();
+      renderLessonsList();
+      renderCalendar();
+      renderStats();
+      showToast('Progression réinitialisée');
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      let target = new Date(now.getFullYear(), 6, 4);
+      if (target < now) target = new Date(now.getFullYear() + 1, 6, 4);
+      const diff = Math.max(1, Math.ceil((target - now) / (1000 * 60 * 60 * 24)));
+      document.getElementById('header-countdown').textContent = diff;
+      document.getElementById('home-countdown').textContent = diff;
+      document.getElementById('cal-days').textContent = diff;
+    }
+
+    // Boot
+    applyAccentColor(state.accent);
+    syncFuriganaUI();
+    updateCountdown();
+    renderLessonsList();
+    renderCalendar();
+    renderHome();
+    switchTab('home');
+  </script>
+</body>
+</html>
