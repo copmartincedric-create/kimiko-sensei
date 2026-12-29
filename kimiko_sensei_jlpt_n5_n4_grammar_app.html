@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2E6F56" />
+  <title>KIMIKO SENSEI — Grammaire JLPT N5 &amp; N4</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            washi: '#F6F3EC',
+            paper: '#FFFFFF',
+            hairline: '#E6E0D4',
+            ink: '#1C222B',
+            muted: '#646C78',
+            accent: 'var(--accent)',
+            accentHover: 'var(--accent-hover)',
+            accentSoft: 'var(--accent-soft)',
+            vermilion: '#C84B31',
+            vermilionSoft: '#FBECE8',
+            amber: '#B87A1F',
+            amberSoft: '#FBF3E4',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            jp: ['"Noto Sans JP"', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --accent: #2E6F56;
+      --accent-hover: #245744;
+      --accent-soft: rgba(46, 111, 86, 0.13);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      background-color: #F6F3EC;
+      color: #1C222B;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ruby rt {
+      font-size: 0.62em;
+      color: #646C78;
+      font-weight: 500;
+    }
+    .hide-furigana ruby rt {
+      display: none;
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      transition: background-color 0.16s ease, transform 0.1s ease;
+    }
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.2s ease-out;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .drawer-closed {
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
+    }
+    .palette-drawer {
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+  </style>
+</head>
+<body class="min-h-dvh flex flex-col bg-washi text-ink">
+
+  <!-- ===================================================================== -->
+  <!-- EN-TÊTE PLEINE LARGEUR (STICKY)                                      -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-washi/95 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3 relative">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-accent text-white flex items-center justify-center font-jp font-bold text-lg shadow-sm shrink-0">
+          き
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-ink truncate">KIMIKO SENSEI</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-accentSoft text-accent">
+              JLPT N5 &amp; N4
+            </span>
+          </div>
+          <p class="text-[11px] text-muted truncate">Grammaire active • Mémoire d'erreurs • Objectif Juillet</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Bouton couleur des boutons -->
+        <button
+          id="btn-palette"
+          type="button"
+          onclick="togglePaletteDrawer()"
+          aria-label="Personnaliser la couleur des boutons"
+          class="px-3 py-2 rounded-xl bg-paper border border-hairline text-xs font-semibold text-ink hover:bg-accentSoft flex items-center gap-1.5 transition"
+        >
+          <span class="w-3.5 h-3.5 rounded-full bg-accent border border-black/15"></span>
+          <span class="hidden sm:inline">Couleur</span>
+        </button>
+
+        <!-- Bouton PWA / Sauvegarde -->
+        <button
+          type="button"
+          onclick="openPwaModal()"
+          class="px-3 py-2 rounded-xl bg-paper border border-hairline text-xs font-semibold text-ink hover:bg-accentSoft flex items-center gap-1.5 transition"
+        >
+          <span>PWA / JSON</span>
+        </button>
+
+        <!-- Compte à rebours juillet -->
+        <button
+          type="button"
+          onclick="switchTab('calendar')"
+          class="px-3 py-2 rounded-xl bg-accentSoft text-accent text-xs font-bold hover:opacity-90 transition"
+        >
+          J-<span id="header-countdown">186</span>
+        </button>
+      </div>
+
+      <!-- Tiroir de sélection de couleur -->
+      <div id="palette-drawer" class="palette-drawer drawer-closed absolute top-[68px] right-4 sm:right-6 w-[min(340px,calc(100vw-2rem))] bg-paper rounded-2xl p-4 border border-hairline shadow-xl z-50 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-xs font-bold text-ink">Couleur des boutons</p>
+            <p class="text-[11px] text-muted">Sauvegardée dans le navigateur</p>
+          </div>
+          <button type="button" onclick="togglePaletteDrawer()" class="w-7 h-7 rounded-lg hover:bg-washi text-muted hover:text-ink text-lg leading-none">&times;</button>
+        </div>
+        <div id="preset-colors" class="grid grid-cols-5 gap-2"></div>
+        <div class="flex items-center justify-between pt-2.5 border-t border-hairline">
+          <label for="custom-color-input" class="text-xs font-semibold text-ink">Couleur libre</label>
+          <div class="flex items-center gap-2">
+            <span id="current-hex-label" class="text-[11px] font-mono text-muted">#2E6F56</span>
+            <input
+              type="color"
+              id="custom-color-input"
+              value="#2E6F56"
+              oninput="applyAccentColor(this.value)"
+              class="w-8 h-8 rounded-lg border border-hairline cursor-pointer bg-transparent p-0.5"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barre d'onglets Desktop / Tablette -->
+    <div class="hidden md:block border-t border-hairline/70 bg-washi/90">
+      <nav class="max-w-6xl mx-auto px-6 flex items-center gap-1.5 py-1.5">
+        <button data-tab="home" onclick="switchTab('home')" class="nav-btn px-4 py-2 rounded-xl text-xs font-semibold transition">Accueil</button>
+        <button data-tab="curriculum" onclick="switchTab('curriculum')" class="nav-btn px-4 py-2 rounded-xl text-xs font-semibold transition">Programme N5 / N4</button>
+        <button data-tab="write" onclick="switchTab('write')" class="nav-btn px-4 py-2 rounded-xl text-xs font-semibold transition">Écrire &amp; Corriger</button>
+        <button data-tab="calendar" onclick="switchTab('calendar')" class="nav-btn px-4 py-2 rounded-xl text-xs font-semibold transition">Calendrier Juillet</button>
+        <button data-tab="stats" onclick="switchTab('stats')" class="nav-btn px-4 py-2 rounded-xl text-xs font-semibold transition">Stats &amp; Erreurs</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast / Message discret (sans alert()) -->
+  <div id="toast-banner" class="hidden fixed bottom-20 md:bottom-6 right-4 z-50 max-w-sm bg-ink text-white text-xs font-medium px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toast-text">Action effectuée</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENU PRINCIPAL PLEINE LARGEUR                                      -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-5 pb-24 md:pb-10 space-y-6">
+
+    <!-- ONGLET 1 : ACCUEIL -->
+    <section id="tab-home" class="tab-panel active space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 bg-paper rounded-3xl p-5 sm:p-6 border border-hairline shadow-sm flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-accentSoft text-accent">Session recommandée</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amberSoft text-amber">🔥 Série : <span id="home-streak">0</span> j</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-ink">Révise ta grammaire N5 &amp; N4 en écriture active</h2>
+            <p class="text-sm text-muted leading-relaxed">
+              Chaque exercice évalue séparément la <strong>grammaire</strong>, les <strong>particules</strong> et le <strong>style</strong>, puis met à jour tes taux d'accomplissement N5/N4, tes intervalles SRS et tes courbes.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="startRecommendedSession()" class="btn-accent px-5 py-3 rounded-2xl text-sm font-semibold shadow-sm active:scale-[0.98]">
+              Lancer la session recommandée
+            </button>
+            <button type="button" onclick="switchTab('curriculum')" class="px-4 py-3 rounded-2xl text-sm font-semibold bg-washi border border-hairline text-ink hover:bg-accentSoft transition">
+              Comparer N5 et N4
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-paper rounded-3xl p-5 sm:p-6 border border-hairline shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-ink">Accomplissement global</h3>
+            <span class="text-xs font-semibold text-muted">SRS réel</span>
+          </div>
+          <div class="space-y-3">
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span class="text-ink">JLPT N5</span>
+                <span id="home-n5-pct" class="text-accent">0%</span>
+              </div>
+              <div class="h-2.5 rounded-full bg-washi overflow-hidden border border-hairline">
+                <div id="home-n5-bar" class="h-full bg-accent transition-all duration-300" style="width:0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span class="text-ink">JLPT N4</span>
+                <span id="home-n4-pct" class="text-amber">0%</span>
+              </div>
+              <div class="h-2.5 rounded-full bg-washi overflow-hidden border border-hairline">
+                <div id="home-n4-bar" class="h-full bg-amber transition-all duration-300" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+          <button type="button" onclick="openFlashReview()" class="w-full py-2.5 px-3 rounded-2xl bg-vermilionSoft text-vermilion border border-vermilion/20 text-xs font-bold hover:opacity-95 transition">
+            Rattrapage flash erreurs (<span id="home-error-count">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- Mini aperçu des courbes -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-paper rounded-3xl p-5 border border-hairline shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-bold text-ink">Courbe d'accomplissement</h3>
+            <button type="button" onclick="switchTab('stats')" class="text-xs font-semibold text-accent hover:underline">Voir détails</button>
+          </div>
+          <div id="home-mastery-chart"></div>
+        </div>
+        <div class="bg-paper rounded-3xl p-5 border border-hairline shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-bold text-ink">Rétention &amp; erreurs récentes</h3>
+            <button type="button" onclick="switchTab('stats')" class="text-xs font-semibold text-accent hover:underline">Voir détails</button>
+          </div>
+          <div id="home-retention-chart"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET 2 : PROGRAMME N5 / N4 -->
+    <section id="tab-curriculum" class="tab-panel space-y-5">
+      <div class="bg-paper rounded-3xl p-5 sm:p-6 border border-hairline shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-accent">Programme différencié</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-ink mt-0.5">Grammaire JLPT N5 &amp; N4</h2>
+          <p class="text-sm text-muted mt-1">
+            Chaque point affiche son taux d'accomplissement calculé sur tes révisions, sa fiche de leçon et ses exercices associés.
+          </p>
+        </div>
+
+        <!-- Sélecteur N5 / N4 -->
+        <div class="inline-flex p-1 rounded-2xl bg-washi border border-hairline shrink-0">
+          <button id="level-btn-N5" type="button" onclick="setCurriculumLevel('N5')" class="px-4 py-2 rounded-xl text-xs font-bold transition">
+            JLPT N5 (<span id="tab-n5-pct">0%</span>)
+          </button>
+          <button id="level-btn-N4" type="button" onclick="setCurriculumLevel('N4')" class="px-4 py-2 rounded-xl text-xs font-bold transition">
+            JLPT N4 (<span id="tab-n4-pct">0%</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- Résumé du niveau sélectionné -->
+      <div id="level-summary-card" class="bg-paper rounded-3xl p-5 border border-hairline shadow-sm space-y-3"></div>
+
+      <!-- Liste des points de grammaire -->
+      <div id="curriculum-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ONGLET 3 : ÉCRIRE & CORRIGER -->
+    <section id="tab-write" class="tab-panel space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 bg-paper rounded-3xl p-5 sm:p-6 border border-hairline shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="prevExercise()" class="px-3 py-1.5 rounded-xl bg-washi border border-hairline text-xs font-semibold hover:bg-accentSoft">← Préc.</button>
+              <button type="button" onclick="nextExercise()" class="px-3 py-1.5 rounded-xl bg-washi border border-hairline text-xs font-semibold hover:bg-accentSoft">Suiv. →</button>
+              <span id="ex-counter" class="text-xs font-bold text-accent ml-1">Exercice 1 / 12</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="toggle-furigana-btn" type="button" onclick="toggleFurigana()" class="px-3 py-1.5 rounded-xl bg-washi border border-hairline text-xs font-semibold">
+                Furigana : ON
+              </button>
+              <button type="button" onclick="openLessonForCurrentExercise()" class="px-3 py-1.5 rounded-xl bg-accentSoft text-accent text-xs font-semibold">
+                Voir la leçon
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="ex-level-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-accentSoft text-accent">N4</span>
+              <span id="ex-grammar-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-washi border border-hairline font-jp">〜たことがある</span>
+              <span id="ex-mode-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amberSoft text-amber">Traduction FR → JP</span>
+            </div>
+            <h2 id="ex-prompt" class="text-lg sm:text-xl font-bold text-ink"></h2>
+            <p id="ex-hint" class="text-xs sm:text-sm text-muted font-jp bg-washi rounded-2xl px-4 py-3 border border-hairline"></p>
+          </div>
+
+          <!-- QCM / Complétion rapide optionnelle -->
+          <div id="ex-choices-box" class="hidden space-y-2">
+            <p class="text-xs font-semibold text-muted">Choix guidé (optionnel) :</p>
+            <div id="ex-choices-list" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Blocs de secours -->
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button type="button" onclick="toggleRescueBlocks()" class="text-xs font-semibold text-amber hover:underline">
+                🧩 <span id="rescue-toggle-text">Afficher les blocs de secours</span>
+              </button>
+              <button type="button" onclick="fillExpectedAnswer()" class="text-xs text-muted hover:text-ink underline">
+                Insérer une réponse modèle
+              </button>
+            </div>
+            <div id="rescue-blocks-container" class="hidden flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Saisie libre -->
+          <div class="space-y-2.5">
+            <label for="jp-input" class="block text-xs font-semibold text-muted">Ta réponse en japonais (kana ou kanji)</label>
+            <textarea
+              id="jp-input"
+              rows="3"
+              class="w-full rounded-2xl border border-hairline bg-washi/70 px-4 py-3 font-jp text-base text-ink focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent"
+              placeholder="Écris ta phrase ici..."
+            ></textarea>
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" onclick="evaluateCurrentExercise()" class="btn-accent px-5 py-3 rounded-2xl text-sm font-semibold shadow-sm active:scale-[0.98]">
+                Corriger &amp; enregistrer
+              </button>
+              <button type="button" onclick="clearExerciseInput()" class="px-4 py-3 rounded-2xl text-sm font-semibold bg-washi border border-hairline text-ink hover:bg-accentSoft">
+                Effacer
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panneau de correction par couches -->
+        <div class="bg-paper rounded-3xl p-5 sm:p-6 border border-hairline shadow-sm space-y-3.5">
+          <div class="flex items-center justify-between border-b border-hairline pb-3">
+            <h3 class="text-sm font-bold text-ink">Correction par couches</h3>
+            <span id="correction-summary-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-washi text-muted">En attente</span>
+          </div>
+          <div id="layer-1" class="rounded-2xl p-3.5 border border-hairline bg-washi text-xs leading-relaxed text-muted">
+            <strong>Couche 1 — Grammaire :</strong> Valide ta phrase pour analyser la structure ciblée.
+          </div>
+          <div id="layer-2" class="rounded-2xl p-3.5 border border-hairline bg-washi text-xs leading-relaxed text-muted">
+            <strong>Couche 2 — Particules :</strong> Vérification des particules et accords.
+          </div>
+          <div id="layer-3" class="rounded-2xl p-3.5 border border-hairline bg-washi text-xs leading-relaxed text-muted">
+            <strong>Couche 3 — Style &amp; naturel :</strong> Variantes courantes N5/N4.
+          </div>
+          <div id="error-tags-row" class="flex flex-wrap gap-1.5 pt-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET 4 : CALENDRIER JUILLET -->
+    <section id="tab-calendar" class="tab-panel space-y-5">
+      <div class="bg-paper rounded-3xl p-5 sm:p-6 border border-hairline shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-accent">Rétroplanning JLPT</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-ink mt-0.5">Préparation jusqu'en juillet</h2>
+          <p id="cal-subtitle" class="text-sm text-muted mt-1">Rythme normal • 5 nouveaux points / semaine</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="bg-amberSoft border border-amber/25 rounded-2xl px-4 py-3 flex items-center gap-3">
+            <div>
+              <p class="text-xs font-bold text-ink">Semaine chargée</p>
+              <p class="text-[11px] text-muted">Priorité erreurs &amp; SRS</p>
+            </div>
+            <input id="busy-week-checkbox" type="checkbox" onchange="toggleBusyWeek(this.checked)" class="w-5 h-5 accent-amber cursor-pointer" />
+          </div>
+          <div class="text-right">
+            <p class="text-2xl font-extrabold text-accent leading-none">J-<span id="cal-days">186</span></p>
+            <p class="text-[11px] text-muted mt-1">dim. 4 juillet</p>
+          </div>
+        </div>
+      </div>
+      <div id="timeline-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ONGLET 5 : STATS & ERREURS -->
+    <section id="tab-stats" class="tab-panel space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-paper rounded-3xl p-5 sm:p-6 border border-hairline shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-ink">Évolution de l'accomplissement</h3>
+            <span class="text-xs font-semibold text-accent">Historique réel</span>
+          </div>
+          <div id="stats-mastery-chart"></div>
+        </div>
+        <div class="bg-paper rounded-3xl p-5 sm:p-6 border border-hairline shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-ink">Rétention &amp; taux d'erreur</h3>
+            <span class="text-xs font-semibold text-muted">Sessions récentes</span>
+          </div>
+          <div id="stats-retention-chart"></div>
+        </div>
+      </div>
+
+      <div class="bg-paper rounded-3xl p-5 sm:p-6 border border-hairline shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-ink">Tags d'erreurs persistants</h3>
+            <p class="text-xs text-muted">Alimentés automatiquement par la correction par couches</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="exportBackupJson()" class="px-3 py-2 rounded-xl bg-washi border border-hairline text-xs font-semibold hover:bg-accentSoft">Exporter JSON</button>
+            <label class="px-3 py-2 rounded-xl bg-washi border border-hairline text-xs font-semibold hover:bg-accentSoft cursor-pointer">
+              Importer JSON
+              <input type="file" accept=".json,application/json" onchange="importBackupJson(event)" class="hidden" />
+            </label>
+            <button type="button" onclick="resetProgress()" class="px-3 py-2 rounded-xl bg-vermilionSoft text-vermilion text-xs font-semibold">Réinitialiser</button>
+          </div>
+        </div>
+        <div id="error-tags-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Barre de navigation inférieure Mobile -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-paper/95 backdrop-blur-md border-t border-hairline px-1 py-1.5 grid grid-cols-5 gap-0.5">
+    <button data-tab="home" onclick="switchTab('home')" class="nav-btn flex flex-col items-center py-1 rounded-xl text-[10px] font-semibold">Accueil</button>
+    <button data-tab="curriculum" onclick="switchTab('curriculum')" class="nav-btn flex flex-col items-center py-1 rounded-xl text-[10px] font-semibold">N5 / N4</button>
+    <button data-tab="write" onclick="switchTab('write')" class="nav-btn flex flex-col items-center py-1 rounded-xl text-[10px] font-semibold">Écrire</button>
+    <button data-tab="calendar" onclick="switchTab('calendar')" class="nav-btn flex flex-col items-center py-1 rounded-xl text-[10px] font-semibold">Calendrier</button>
+    <button data-tab="stats" onclick="switchTab('stats')" class="nav-btn flex flex-col items-center py-1 rounded-xl text-[10px] font-semibold">Stats</button>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- MODALE : FICHE DE LEÇON                                             -->
+  <!-- ===================================================================== -->
+  <div id="lesson-modal" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-paper rounded-3xl border border-hairline shadow-2xl w-full max-w-xl max-h-[88dvh] overflow-y-auto p-5 sm:p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-hairline pb-3">
+        <div>
+          <span id="lesson-level-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-accentSoft text-accent">N5</span>
+          <h3 id="lesson-title" class="text-lg font-extrabold text-ink mt-1"></h3>
+          <p id="lesson-form" class="text-sm font-jp text-muted"></p>
+        </div>
+        <button type="button" onclick="closeLessonModal()" class="w-8 h-8 rounded-xl hover:bg-washi text-muted hover:text-ink text-xl leading-none">&times;</button>
+      </div>
+      <div id="lesson-rule" class="text-sm text-ink leading-relaxed bg-washi rounded-2xl p-4 border border-hairline"></div>
+      <div class="space-y-2">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-muted">Exemples naturels</h4>
+        <div id="lesson-examples" class="space-y-2"></div>
+      </div>
+      <div class="rounded-2xl p-3.5 bg-amberSoft/80 border border-amber/25 text-xs text-ink">
+        <strong>Piège fréquent :</strong> <span id="lesson-trap"></span>
+      </div>
+      <div class="flex flex-wrap justify-end gap-2 pt-2">
+        <button type="button" onclick="closeLessonModal()" class="px-4 py-2.5 rounded-xl bg-washi border border-hairline text-xs font-semibold">Fermer</button>
+        <button id="lesson-practice-btn" type="button" class="btn-accent px-4 py-2.5 rounded-xl text-xs font-semibold">Faire les exercices associés</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALE : PWA (manifest.json + sw.js) & SAUVEGARDE JSON                -->
+  <!-- ===================================================================== -->
+  <div id="pwa-modal" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-paper rounded-3xl border border-hairline shadow-2xl w-full max-w-2xl max-h-[88dvh] overflow-y-auto p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-hairline pb-3">
+        <div>
+          <h3 class="text-base font-extrabold text-ink">PWA Hors ligne &amp; Sauvegarde JSON</h3>
+          <p class="text-xs text-muted">Ajoute ces 2 fichiers à côté de index.html sur GitHub Pages pour le mode hors ligne.</p>
+        </div>
+        <button type="button" onclick="closePwaModal()" class="w-8 h-8 rounded-xl hover:bg-washi text-muted hover:text-ink text-xl leading-none">&times;</button>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="exportBackupJson()" class="btn-accent px-4 py-2 rounded-xl text-xs font-semibold">Télécharger sauvegarde JSON</button>
+        <button type="button" onclick="copySnippet('manifest')" class="px-3.5 py-2 rounded-xl bg-washi border border-hairline text-xs font-semibold hover:bg-accentSoft">Copier manifest.json</button>
+        <button type="button" onclick="copySnippet('sw')" class="px-3.5 py-2 rounded-xl bg-washi border border-hairline text-xs font-semibold hover:bg-accentSoft">Copier sw.js</button>
+      </div>
+
+      <div class="space-y-2">
+        <p class="text-xs font-bold text-ink">manifest.json</p>
+        <pre id="pwa-manifest-code" class="text-[11px] font-mono bg-washi p-3 rounded-2xl border border-hairline overflow-x-auto"></pre>
+      </div>
+
+      <div class="space-y-2">
+        <p class="text-xs font-bold text-ink">sw.js (cache hors ligne)</p>
+        <pre id="pwa-sw-code" class="text-[11px] font-mono bg-washi p-3 rounded-2xl border border-hairline overflow-x-auto"></pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =======================================================================
+    // 1. PROGRAMME GRAMMATICAL JLPT N5 & N4 (6 N5 + 6 N4)
+    // =======================================================================
+    const GRAMMAR_POINTS = [
+      // --- JLPT N5 ---
+      {
+        id: 'n5-wa-ga', level: 'N5', title: 'Thème vs sujet', form: 'は / が',
+        rule: 'は introduit le thème connu ou un contraste ; が marque un sujet nouveau ou met en valeur l’élément qui répond à une question.',
+        examples: [
+          { jp: '<ruby>私<rt>わたし</rt></ruby>は<ruby>学生<rt>がくせい</rt></ruby>です。', fr: 'Je suis étudiant.' },
+          { jp: '<ruby>誰<rt>だれ</rt></ruby>が<ruby>来<rt>き</rt></ruby>ますか。', fr: 'Qui vient ?' }
+        ],
+        trap: 'Dans une question avec 誰/何/どこ, utilise が pour la réponse directe.'
+      },
+      {
+        id: 'n5-te-form', level: 'N5', title: 'Enchaînement / demande', form: '〜て形 / 〜てください',
+        rule: 'La forme en て relie des actions successives ou sert à demander poliment de faire quelque chose.',
+        examples: [
+          { jp: '<ruby>窓<rt>まど</rt></ruby>をあけてください。', fr: 'Ouvrez la fenêtre, s’il vous plaît.' }
+        ],
+        trap: 'Attention aux groupes de verbes (行く → 行って, 飲む → 飲んで).'
+      },
+      {
+        id: 'n5-te-iru', level: 'N5', title: 'Action en cours / état', form: '〜ている',
+        rule: 'Indique une action en train de se dérouler ou un état résultant.',
+        examples: [
+          { jp: '<ruby>今<rt>いま</rt></ruby>、<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>しています。', fr: 'J’étudie le japonais maintenant.' }
+        ],
+        trap: '結婚している signifie « être marié » (état), pas une action momentanée.'
+      },
+      {
+        id: 'n5-permission', level: 'N5', title: 'Permission & interdiction', form: '〜てもいい / 〜てはいけない',
+        rule: '〜てもいい exprime la permission ; 〜てはいけない exprime l’interdiction.',
+        examples: [
+          { jp: 'ここで<ruby>写真<rt>しゃしん</rt></ruby>をとってもいいですか。', fr: 'Puis-je prendre une photo ici ?' }
+        ],
+        trap: 'Ne confonds pas la forme en て avec la forme en ない.'
+      },
+      {
+        id: 'n5-tai', level: 'N5', title: 'Désir personnel', form: '〜たい',
+        rule: 'Se fixe sur le radical en ます du verbe pour exprimer ce que l’on veut faire.',
+        examples: [
+          { jp: '<ruby>日本<rt>にほん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きたいです。', fr: 'Je veux aller au Japon.' }
+        ],
+        trap: '〜たい se conjugue comme un adjectif en い (たくない, たかった).'
+      },
+      {
+        id: 'n5-toki', level: 'N5', title: 'Moment d’une action', form: '〜とき',
+        rule: 'Relie deux propositions pour situer un événement dans le temps.',
+        examples: [
+          { jp: '<ruby>寝<rt>ね</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に、<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>みます。', fr: 'Avant de dormir, je lis un livre.' }
+        ],
+        trap: 'Le temps du verbe avant とき dépend de l’aspect relatif, pas automatiquement du français.'
+      },
+
+      // --- JLPT N4 ---
+      {
+        id: 'n4-ta-koto-aru', level: 'N4', title: 'Expérience passée', form: '〜たことがある',
+        rule: 'Exprime le fait d’avoir déjà vécu une expérience au moins une fois.',
+        examples: [
+          { jp: '<ruby>京都<rt>きょうと</rt></ruby>に<ruby>行<rt>い</rt></ruby>ったことがあります。', fr: 'Je suis déjà allé à Kyoto.' }
+        ],
+        trap: 'Toujours la forme en た (行った), jamais le présent du dictionnaire (行く).'
+      },
+      {
+        id: 'n4-ta-ho-ga-ii', level: 'N4', title: 'Conseil / recommandation', form: '〜たほうがいい',
+        rule: 'Donne un conseil pratique ; la forme négative est 〜ないほうがいい.',
+        examples: [
+          { jp: '<ruby>傘<rt>かさ</rt></ruby>を<ruby>持<rt>も</rt></ruby>っていったほうがいいです。', fr: 'Tu ferais mieux d’emporter un parapluie.' }
+        ],
+        trap: 'Vérifie la particule du verbe (傘を持つ) et la nuance 持っていくつ.'
+      },
+      {
+        id: 'n4-yoni-naru', level: 'N4', title: 'Changement de capacité', form: '〜ようになる',
+        rule: 'Indique qu’une habitude ou une capacité s’est installée progressivement.',
+        examples: [
+          { jp: '<ruby>今<rt>いま</rt></ruby>は<ruby>新聞<rt>しんぶん</rt></ruby>が<ruby>読<rt>よ</rt></ruby>めるようになりました。', fr: 'Maintenant, je peux lire le journal.' }
+        ],
+        trap: 'Pour une capacité acquise, utilise souvent la forme potentielle (読める).'
+      },
+      {
+        id: 'n4-te-shimau', level: 'N4', title: 'Achèvement / regret', form: '〜てしまう',
+        rule: 'Marque une action menée jusqu’au bout, souvent avec une nuance de regret ou d’imprévu.',
+        examples: [
+          { jp: '<ruby>鍵<rt>かぎ</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れてしまいました。', fr: 'J’ai malheureusement oublié mes clés.' }
+        ],
+        trap: 'À l’oral familier, 〜ちゃう / 〜じゃう.'
+      },
+      {
+        id: 'n4-nakereba-naranai', level: 'N4', title: 'Obligation', form: '〜なければならない',
+        rule: 'Exprime une obligation ou une nécessité forte.',
+        examples: [
+          { jp: '<ruby>明日<rt>あした</rt></ruby>、<ruby>早<rt>はや</rt></ruby>く<ruby>起<rt>お</rt></ruby>きなければなりません。', fr: 'Demain, je dois me lever tôt.' }
+        ],
+        trap: 'Base négative en ない (起きない → 起きなければならない).'
+      },
+      {
+        id: 'n4-soda-yoda', level: 'N4', title: 'Apparence / ouï-dire', form: '〜そうだ / 〜ようだ',
+        rule: 'そうだ (forme en ます) exprime l’impression visuelle ; ようだ exprime une conjecture fondée sur des indices.',
+        examples: [
+          { jp: '<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>りそうです。', fr: 'On dirait qu’il va pleuvoir.' }
+        ],
+        trap: 'いい → よさそう, ない → なさそう.'
+      }
+    ];
+
+    // =======================================================================
+    // 2. EXERCICES ASSOCIÉS (1 PAR POINT DE GRAMMAIRE)
+    // =======================================================================
+    const EXERCISES = [
+      {
+        id: 'ex-n5-wa-ga', grammarId: 'n5-wa-ga', mode: 'Complétion / Écriture',
+        prompt: 'Écris : « Qui vient ? » (sujet mis en valeur)',
+        hint: '<ruby>誰<rt>だれ</rt></ruby> + が + <ruby>来<rt>き</rt></ruby>ますか',
+        expected: '誰が来ますか。',
+        choices: ['誰が来ますか。', '誰は来ますか。', '誰を来ますか。'],
+        blocks: ['誰', 'が', '来ますか', '。'],
+        check(v) {
+          const g = v.includes('来ます') || v.includes('きます');
+          const p = v.includes('誰が') || v.includes('だれが');
+          return {
+            grammarOk: g, particleOk: p,
+            grammarMsg: g ? '来ますか est correct.' : 'Attendu : 来ますか。',
+            particleMsg: p ? 'Particule が exacte pour le sujet interrogatif.' : 'Utilise が après 誰 (pas は).',
+            styleMsg: 'Variante courante : 誰が来る？ (familier).',
+            tags: [...(!g ? ['grammaire_politesse'] : []), ...(!p ? ['particule_wa_ga'] : [])]
+          };
+        }
+      },
+      {
+        id: 'ex-n5-te-form', grammarId: 'n5-te-form', mode: 'Traduction FR → JP',
+        prompt: 'Demande poliment : « Ouvrez la fenêtre, s’il vous plaît. »',
+        hint: '<ruby>窓<rt>まど</rt></ruby> / あける → あけてください',
+        expected: '窓をあけてください。',
+        choices: ['窓をあけてください。', '窓をあけますください。', '窓をあけないください。'],
+        blocks: ['窓', 'を', 'あけて', 'ください', '。'],
+        check(v) {
+          const g = v.includes('あけてください') || v.includes('開けてください');
+          const p = v.includes('を') || v.includes('は');
+          return {
+            grammarOk: g, particleOk: p,
+            grammarMsg: g ? 'Forme en て + ください validée.' : 'Conjugue あける en あけてください。',
+            particleMsg: p ? 'Particule acceptable.' : 'Ajoute を après 窓.',
+            styleMsg: 'Plus formel : 窓をお開けください。',
+            tags: [...(!g ? ['conjugaison_te'] : []), ...(!p ? ['particule_objet'] : [])]
+          };
+        }
+      },
+      {
+        id: 'ex-n5-te-iru', grammarId: 'n5-te-iru', mode: 'Traduction FR → JP',
+        prompt: 'Traduis : « J’étudie le japonais maintenant. »',
+        hint: '<ruby>今<rt>いま</rt></ruby> / <ruby>日本語<rt>にほんご</rt></ruby> / <ruby>勉強<rt>べんきょう</rt></ruby>している',
+        expected: '今、日本語を勉強しています。',
+        choices: ['今、日本語を勉強しています。', '今、日本語を勉強します。', '今、日本語が勉強しています。'],
+        blocks: ['今', '、', '日本語を', '勉強しています', '。'],
+        check(v) {
+          const g = v.includes('勉強しています') || v.includes('べんきょうしています');
+          const p = v.includes('を');
+          return {
+            grammarOk: g, particleOk: p,
+            grammarMsg: g ? '〜ている marque bien l’action en cours.' : 'Utilise 勉強しています.',
+            particleMsg: p ? '日本語を exact.' : 'Particule を attendue.',
+            styleMsg: 'En conversation : 今、日本語勉強してるよ。',
+            tags: [...(!g ? ['grammaire_te_iru'] : []), ...(!p ? ['particule_objet'] : [])]
+          };
+        }
+      },
+      {
+        id: 'ex-n5-permission', grammarId: 'n5-permission', mode: 'Traduction FR → JP',
+        prompt: 'Demande la permission : « Puis-je prendre une photo ici ? »',
+        hint: 'ここ / <ruby>写真<rt>しゃしん</rt></ruby> / とってもいいですか',
+        expected: 'ここで写真を撮ってもいいですか。',
+        choices: ['ここで写真を撮ってもいいですか。', 'ここで写真を撮ってはいけないですか。', 'ここで写真を撮りますか。'],
+        blocks: ['ここで', '写真を', 'とっても', 'いいですか', '。'],
+        check(v) {
+          const g = v.includes('てもいいですか') || v.includes('てもいい');
+          const p = v.includes('で') && v.includes('を');
+          return {
+            grammarOk: g, particleOk: p,
+            grammarMsg: g ? '〜てもいいですか est exact.' : 'Attendu : とってもいいですか。',
+            particleMsg: p ? 'で (lieu) et を (objet) corrects.' : 'Vérifie ここで et 写真を.',
+            styleMsg: 'Plus poli : 写真を撮らせていただけますか。',
+            tags: [...(!g ? ['grammaire_permission'] : []), ...(!p ? ['particule_lieu_objet'] : [])]
+          };
+        }
+      },
+      {
+        id: 'ex-n5-tai', grammarId: 'n5-tai', mode: 'Traduction FR → JP',
+        prompt: 'Traduis : « Je veux aller au Japon. »',
+        hint: '<ruby>日本<rt>にほん</rt></ruby>へ / <ruby>行<rt>い</rt></ruby>きたいです',
+        expected: '日本へ行きたいです。',
+        choices: ['日本へ行きたいです。', '日本へ行くたいです。', '日本へ行きますたい。'],
+        blocks: ['日本へ', '行きたいです', '。'],
+        check(v) {
+          const g = v.includes('行きたい') || v.includes('いきたい');
+          const p = v.includes('へ') || v.includes('に');
+          return {
+            grammarOk: g, particleOk: p,
+            grammarMsg: g ? 'Radical en ます + たい validé.' : 'Utilise 行きたい (et non 行くたい).',
+            particleMsg: p ? 'Destination correcte.' : 'Ajoute へ ou に.',
+            styleMsg: 'Nuance : 日本に行きたいと思っています。',
+            tags: [...(!g ? ['conjugaison_tai'] : []), ...(!p ? ['particule_direction'] : [])]
+          };
+        }
+      },
+      {
+        id: 'ex-n5-toki', grammarId: 'n5-toki', mode: 'Traduction FR → JP',
+        prompt: 'Traduis : « Avant de dormir, je lis un livre. »',
+        hint: '<ruby>寝<rt>ね</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に / <ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>みます',
+        expected: '寝る前に、本を読みます。',
+        choices: ['寝る前に、本を読みます。', '寝た前に、本を読みます。', '寝る前に、本を読むます。'],
+        blocks: ['寝る前に', '、', '本を', '読みます', '。'],
+        check(v) {
+          const g = v.includes('前に') || v.includes('まえに');
+          const p = v.includes('を');
+          return {
+            grammarOk: g, particleOk: p,
+            grammarMsg: g ? '前に (avant) est bien employé.' : 'Utilise 寝る前に.',
+            particleMsg: p ? '本を exact.' : 'Particule を attendue.',
+            styleMsg: 'Variante : 寝る前によく本を読みます。',
+            tags: [...(!g ? ['grammaire_temps'] : []), ...(!p ? ['particule_objet'] : [])]
+          };
+        }
+      },
+      {
+        id: 'ex-n4-ta-koto-aru', grammarId: 'n4-ta-koto-aru', mode: 'Traduction FR → JP',
+        prompt: 'Traduis : « Je suis déjà allé à Kyoto. »',
+        hint: '<ruby>京都<rt>きょうと</rt></ruby>に / <ruby>行<rt>い</rt></ruby>ったことがある',
+        expected: '京都に行ったことがあります。',
+        choices: ['京都に行ったことがあります。', '京都へ行くことがあります。', '京都に行っていることがあります。'],
+        blocks: ['京都に', '行った', 'ことがあります', '。'],
+        check(v) {
+          const g = (v.includes('行った') || v.includes('いった')) && (v.includes('ことある') || v.includes('ことがある'));
+          const p = v.includes('に') || v.includes('へ');
+          return {
+            grammarOk: g, particleOk: p,
+            grammarMsg: g ? '行ったことがある est validé.' : 'Forme en た + ことがある requise.',
+            particleMsg: p ? 'Particule de direction acceptée.' : 'Ajoute に ou へ.',
+            styleMsg: 'Ajoute 一度 pour insister sur « une fois ».',
+            tags: [...(!g ? ['grammaire_ta_koto_aru'] : []), ...(!p ? ['particule_direction'] : [])]
+          };
+        }
+      },
+      {
+        id: 'ex-n4-ta-ho-ga-ii', grammarId: 'n4-ta-ho-ga-ii', mode: 'Conseil N4',
+        prompt: 'Conseille : « Tu ferais mieux d’emporter un parapluie. »',
+        hint: '<ruby>傘<rt>かさ</rt></ruby>を / <ruby>持<rt>も</rt></ruby>っていったほうがいいです',
+        expected: '傘を持っていったほうがいいです。',
+        choices: ['傘を持っていったほうがいいです。', '傘が持ったほうがいいです。', '傘を持つほうがいいです。'],
+        blocks: ['傘を', '持っていった', 'ほうがいいです', '。'],
+        check(v) {
+          const g = v.includes('ほうがいい');
+          const p = v.includes('傘を') || v.includes('かさを');
+          return {
+            grammarOk: g, particleOk: p,
+            grammarMsg: g ? '〜たほうがいい validé.' : 'Utilise 〜たほうがいい.',
+            particleMsg: p ? '傘を exact.' : 'Utilise を (pas が) avec 持つ.',
+            styleMsg: '持っていったほうがいい sonne très naturel.',
+            tags: [...(!g ? ['grammaire_ta_ho_ga_ii'] : []), ...(!p ? ['particule_objet'] : [])]
+          };
+        }
+      },
+      {
+        id: 'ex-n4-yoni-naru', grammarId: 'n4-yoni-naru', mode: 'Transformation N4',
+        prompt: 'Traduis : « Maintenant, je peux lire le journal. »',
+        hint: '<ruby>今<rt>いま</rt></ruby>は / <ruby>新聞<rt>しんぶん</rt></ruby>が / <ruby>読<rt>よ</rt></ruby>めるようになりました',
+        expected: '今は新聞が読めるようになりました。',
+        choices: ['今は新聞が読めるようになりました。', '今は新聞を読むようになりました。', '今は新聞が読めます。'],
+        blocks: ['今は', '新聞が', '読める', 'ようになりました', '。'],
+        check(v) {
+          const g = (v.includes('読める') || v.includes('よめる')) && v.includes('ように');
+          const p = v.includes('が') || v.includes('は');
+          return {
+            grammarOk: g, particleOk: p,
+            grammarMsg: g ? 'Potentiel + ようになる exact.' : 'Préfère 読めるようになる.',
+            particleMsg: p ? 'Particule compatible.' : 'Vérifie 新聞が.',
+            styleMsg: 'Nuance de changement progressif bien rendue.',
+            tags: [...(!g ? ['grammaire_potentiel_yoni_naru'] : []), ...(!p ? ['particule_potentiel'] : [])]
+          };
+        }
+      },
+      {
+        id: 'ex-n4-te-shimau', grammarId: 'n4-te-shimau', mode: 'Traduction FR → JP',
+        prompt: 'Traduis : « J’ai malheureusement oublié mes clés. »',
+        hint: '<ruby>鍵<rt>かぎ</rt></ruby>を / <ruby>忘<rt>わす</rt></ruby>れてしまいました',
+        expected: '鍵を忘れてしまいました。',
+        choices: ['鍵を忘れてしまいました。', '鍵を忘れるしまいました。', '鍵が忘れてしまいました。'],
+        blocks: ['鍵を', '忘れて', 'しまいました', '。'],
+        check(v) {
+          const g = v.includes('忘れてしまい') || v.includes('わすれてしまい');
+          const p = v.includes('を');
+          return {
+            grammarOk: g, particleOk: p,
+            grammarMsg: g ? '〜てしまう exprime bien le regret.' : 'Attendu : 忘れてしまいました。',
+            particleMsg: p ? '鍵を exact.' : 'Particule を attendue.',
+            styleMsg: 'À l’oral : 忘れちゃった。',
+            tags: [...(!g ? ['grammaire_te_shimau'] : []), ...(!p ? ['particule_objet'] : [])]
+          };
+        }
+      },
+      {
+        id: 'ex-n4-nakereba-naranai', grammarId: 'n4-nakereba-naranai', mode: 'Obligation N4',
+        prompt: 'Traduis : « Demain, je dois me lever tôt. »',
+        hint: '<ruby>明日<rt>あした</rt></ruby> / <ruby>早<rt>はや</rt></ruby>く / <ruby>起<rt>お</rt></ruby>きなければなりません',
+        expected: '明日、早く起きなければなりません。',
+        choices: ['明日、早く起きなければなりません。', '明日、早く起きるなければなりません。', '明日、早く起きてなりません。'],
+        blocks: ['明日、', '早く', '起きなければ', 'なりません', '。'],
+        check(v) {
+          const g = v.includes('なければなら') || v.includes('なくちゃ');
+          const p = true;
+          return {
+            grammarOk: g, particleOk: p,
+            grammarMsg: g ? 'Obligation validée.' : 'Base en ない + ければなりません.',
+            particleMsg: 'Pas de particule bloquante.',
+            styleMsg: 'Plus courant à l’oral : 起きないといけない。',
+            tags: [...(!g ? ['grammaire_obligation'] : [])]
+          };
+        }
+      },
+      {
+        id: 'ex-n4-soda-yoda', grammarId: 'n4-soda-yoda', mode: 'Impression N4',
+        prompt: 'Traduis : « On dirait qu’il va pleuvoir. »',
+        hint: '<ruby>雨<rt>あめ</rt></ruby>が / <ruby>降<rt>ふ</rt></ruby>りそうです',
+        expected: '雨が降りそうです。',
+        choices: ['雨が降りそうです。', '雨が降るそうです。', '雨が降ってそうです。'],
+        blocks: ['雨が', '降りそうです', '。'],
+        check(v) {
+          const g = v.includes('降りそう') || v.includes('ふりそう');
+          const p = v.includes('が');
+          return {
+            grammarOk: g, particleOk: p,
+            grammarMsg: g ? 'Radical en ます + そうです validé.' : 'Utilise 降りそうです (et non 降るそうです).',
+            particleMsg: p ? '雨が exact.' : 'Ajoute が après 雨.',
+            styleMsg: 'Pour une info entendue à la météo : 降るそうです。',
+            tags: [...(!g ? ['grammaire_soda'] : []), ...(!p ? ['particule_wa_ga'] : [])]
+          };
+        }
+      }
+    ];
+
+    // =======================================================================
+    // 3. ÉTAT PERSISTANT (LOCALSTORAGE) & SRS
+    // =======================================================================
+    const STORAGE_KEY = 'kimiko_sensei_state_v2';
+    const PALETTES = [
+      { name: 'Matcha', hex: '#2E6F56' },
+      { name: 'Aizome', hex: '#2C4D75' },
+      { name: 'Torii', hex: '#C84B31' },
+      { name: 'Ume', hex: '#8E4162' },
+      { name: 'Kintsugi', hex: '#B87A1F' },
+    ];
+
+    function defaultState() {
+      const progress = {};
+      GRAMMAR_POINTS.forEach(p => {
+        progress[p.id] = { mastery: 0, attempts: 0, correct: 0, intervalDays: 1, lastReviewed: null };
+      });
+      return {
+        accent: '#2E6F56',
+        levelTab: 'N5',
+        busyWeek: false,
+        showFurigana: true,
+        streak: 1,
+        progress,
+        errorTags: {},
+        history: [
+          { label: 'J-4', mastery: 12, retention: 70, errorRate: 30 },
+          { label: 'J-3', mastery: 18, retention: 74, errorRate: 26 },
+          { label: 'J-2', mastery: 24, retention: 78, errorRate: 22 },
+          { label: 'Auj.', mastery: 30, retention: 82, errorRate: 18 },
+        ]
+      };
+    }
+
+    let state = loadState();
+    let currentExerciseIndex = 0;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const base = defaultState();
+        return {
+          ...base,
+          ...parsed,
+          progress: { ...base.progress, ...(parsed.progress || {}) },
+          errorTags: { ...(parsed.errorTags || {}) },
+          history: Array.isArray(parsed.history) && parsed.history.length ? parsed.history : base.history,
+        };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-banner');
+      document.getElementById('toast-text').textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    // =======================================================================
+    // 4. COULEURS D'ACCENT
+    // =======================================================================
+    function hexToRgb(hex) {
+      const c = hex.replace('#', '');
+      const n = parseInt(c, 16);
+      return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+    }
+    function darkenHex(hex, factor = 0.82) {
+      const { r, g, b } = hexToRgb(hex);
+      const h = v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+      return `#${h(r * factor)}${h(g * factor)}${h(b * factor)}`;
+    }
+    function applyAccentColor(hex) {
+      if (!/^#[0-9A-Fa-f]{6}$/.test(hex)) return;
+      state.accent = hex;
+      const { r, g, b } = hexToRgb(hex);
+      document.documentElement.style.setProperty('--accent', hex);
+      document.documentElement.style.setProperty('--accent-hover', darkenHex(hex, 0.82));
+      document.documentElement.style.setProperty('--accent-soft', `rgba(${r}, ${g}, ${b}, 0.13)`);
+      document.getElementById('custom-color-input').value = hex;
+      document.getElementById('current-hex-label').textContent = hex.toUpperCase();
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', hex);
+      renderPresetButtons();
+      saveState();
+    }
+    function renderPresetButtons() {
+      const wrap = document.getElementById('preset-colors');
+      wrap.innerHTML = PALETTES.map(p => {
+        const active = p.hex.toLowerCase() === state.accent.toLowerCase();
+        return `
+          <button type="button" onclick="applyAccentColor('${p.hex}')" class="flex flex-col items-center gap-1 p-1.5 rounded-xl border ${active ? 'border-ink bg-washi' : 'border-transparent hover:bg-washi'}">
+            <span class="w-6 h-6 rounded-full border border-black/15" style="background:${p.hex}"></span>
+            <span class="text-[10px] font-semibold text-ink">${p.name}</span>
+          </button>
+        `;
+      }).join('');
+    }
+    function togglePaletteDrawer() {
+      document.getElementById('palette-drawer').classList.toggle('drawer-closed');
+    }
+
+    // =======================================================================
+    // 5. NAVIGATION & CALCULS N5 / N4
+    // =======================================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`tab-${tabId}`).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.classList.toggle('bg-accent', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('text-muted', !active);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getLevelCompletion(level) {
+      const pts = GRAMMAR_POINTS.filter(p => p.level === level);
+      if (!pts.length) return 0;
+      const sum = pts.reduce((acc, p) => acc + (state.progress[p.id]?.mastery || 0), 0);
+      return Math.round(sum / pts.length);
+    }
+
+    function getStatusInfo(mastery) {
+      if (mastery >= 75) return { label: 'Solide', cls: 'bg-accentSoft text-accent' };
+      if (mastery >= 30) return { label: 'Fragile', cls: 'bg-amberSoft text-amber' };
+      return { label: 'Non vu', cls: 'bg-washi text-muted border border-hairline' };
+    }
+
+    function renderSummaries() {
+      const n5 = getLevelCompletion('N5');
+      const n4 = getLevelCompletion('N4');
+      document.getElementById('home-n5-pct').textContent = `${n5}%`;
+      document.getElementById('home-n4-pct').textContent = `${n4}%`;
+      document.getElementById('home-n5-bar').style.width = `${n5}%`;
+      document.getElementById('home-n4-bar').style.width = `${n4}%`;
+      document.getElementById('tab-n5-pct').textContent = `${n5}%`;
+      document.getElementById('tab-n4-pct').textContent = `${n4}%`;
+      document.getElementById('home-streak').textContent = state.streak;
+
+      const totalErrors = Object.values(state.errorTags).reduce((a, b) => a + b, 0);
+      document.getElementById('home-error-count').textContent = totalErrors;
+    }
+
+    // =======================================================================
+    // 6. PROGRAMME N5 / N4 + LEÇONS
+    // =======================================================================
+    function setCurriculumLevel(level) {
+      state.levelTab = level;
+      saveState();
+      renderCurriculum();
+    }
+
+    function renderCurriculum() {
+      const level = state.levelTab;
+      document.getElementById('level-btn-N5').className = `px-4 py-2 rounded-xl text-xs font-bold transition ${level === 'N5' ? 'bg-accent text-white' : 'text-muted'}`;
+      document.getElementById('level-btn-N4').className = `px-4 py-2 rounded-xl text-xs font-bold transition ${level === 'N4' ? 'bg-accent text-white' : 'text-muted'}`;
+
+      const pts = GRAMMAR_POINTS.filter(p => p.level === level);
+      const pct = getLevelCompletion(level);
+      const solidCount = pts.filter(p => (state.progress[p.id]?.mastery || 0) >= 75).length;
+
+      document.getElementById('level-summary-card').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-extrabold text-ink">Accomplissement JLPT ${level} : ${pct}%</h3>
+            <p class="text-xs text-muted">${solidCount} / ${pts.length} points solides (≥ 75%)</p>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-accentSoft text-accent">${pts.length} leçons</span>
+        </div>
+        <div class="h-3 rounded-full bg-washi overflow-hidden border border-hairline">
+          <div class="h-full bg-accent transition-all duration-300" style="width:${pct}%"></div>
+        </div>
+      `;
+
+      const grid = document.getElementById('curriculum-grid');
+      grid.innerHTML = pts.map(p => {
+        const pr = state.progress[p.id] || { mastery: 0, intervalDays: 1 };
+        const st = getStatusInfo(pr.mastery);
+        return `
+          <article class="bg-paper rounded-3xl p-5 border border-hairline shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-bold text-muted">${p.level} • SRS ${pr.intervalDays}j</span>
+                  <h4 class="text-base font-extrabold text-ink">${p.title}</h4>
+                  <p class="text-sm font-jp font-semibold text-accent">${p.form}</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold ${st.cls}">${st.label}</span>
+              </div>
+              <p class="text-xs text-muted leading-relaxed">${p.rule}</p>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span>Accomplissement</span>
+                  <span>${pr.mastery}%</span>
+                </div>
+                <div class="h-2 rounded-full bg-washi overflow-hidden border border-hairline">
+                  <div class="h-full bg-accent" style="width:${pr.mastery}%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="openLessonModal('${p.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-washi border border-hairline text-xs font-bold text-ink hover:bg-accentSoft transition">
+                Leçon
+              </button>
+              <button type="button" onclick="openExerciseForGrammar('${p.id}')" class="btn-accent flex-1 py-2.5 px-3 rounded-xl text-xs font-bold active:scale-[0.98]">
+                Exercices
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openLessonModal(grammarId) {
+      const p = GRAMMAR_POINTS.find(x => x.id === grammarId);
+      if (!p) return;
+      document.getElementById('lesson-level-badge').textContent = `JLPT ${p.level}`;
+      document.getElementById('lesson-title').textContent = p.title;
+      document.getElementById('lesson-form').textContent = p.form;
+      document.getElementById('lesson-rule').textContent = p.rule;
+      document.getElementById('lesson-trap').textContent = p.trap;
+      document.getElementById('lesson-examples').innerHTML = p.examples.map(ex => `
+        <div class="rounded-2xl bg-washi p-3 border border-hairline ${state.showFurigana ? '' : 'hide-furigana'}">
+          <p class="font-jp text-sm font-semibold text-ink">${ex.jp}</p>
+          <p class="text-xs text-muted mt-0.5">${ex.fr}</p>
+        </div>
+      `).join('');
+      const btn = document.getElementById('lesson-practice-btn');
+      btn.onclick = () => { closeLessonModal(); openExerciseForGrammar(p.id); };
+      document.getElementById('lesson-modal').classList.remove('hidden');
+    }
+    function closeLessonModal() {
+      document.getElementById('lesson-modal').classList.add('hidden');
+    }
+
+    // =======================================================================
+    // 7. EXERCICES & CORRECTION PAR COUCHES
+    // =======================================================================
+    function openExerciseForGrammar(grammarId) {
+      const idx = EXERCISES.findIndex(e => e.grammarId === grammarId);
+      currentExerciseIndex = idx >= 0 ? idx : 0;
+      renderExercise();
+      switchTab('write');
+    }
+    function openLessonForCurrentExercise() {
+      const ex = EXERCISES[currentExerciseIndex];
+      if (ex) openLessonModal(ex.grammarId);
+    }
+    function startRecommendedSession() {
+      const sorted = [...EXERCISES].sort((a, b) => (state.progress[a.grammarId]?.mastery || 0) - (state.progress[b.grammarId]?.mastery || 0));
+      currentExerciseIndex = EXERCISES.findIndex(e => e.id === sorted[0].id);
+      renderExercise();
+      switchTab('write');
+    }
+    function openFlashReview() {
+      const tags = Object.entries(state.errorTags).sort((a, b) => b[1] - a[1]);
+      if (!tags.length) {
+        startRecommendedSession();
+        return;
+      }
+      startRecommendedSession();
+      showToast('Session ciblée sur tes points les plus fragiles');
+    }
+
+    function renderExercise() {
+      const ex = EXERCISES[currentExerciseIndex];
+      const grammar = GRAMMAR_POINTS.find(g => g.id === ex.grammarId);
+      document.getElementById('ex-counter').textContent = `Exercice ${currentExerciseIndex + 1} / ${EXERCISES.length}`;
+      document.getElementById('ex-level-badge').textContent = grammar.level;
+      document.getElementById('ex-grammar-badge').textContent = grammar.form;
+      document.getElementById('ex-mode-badge').textContent = ex.mode;
+      document.getElementById('ex-prompt').textContent = ex.prompt;
+      const hintEl = document.getElementById('ex-hint');
+      hintEl.innerHTML = `Indice : ${ex.hint}`;
+      hintEl.classList.toggle('hide-furigana', !state.showFurigana);
+      document.getElementById('toggle-furigana-btn').textContent = `Furigana : ${state.showFurigana ? 'ON' : 'OFF'}`;
+
+      document.getElementById('jp-input').value = '';
+      document.getElementById('rescue-blocks-container').innerHTML = ex.blocks.map(b => `
+        <button type="button" onclick="appendBlock('${b}')" class="px-3 py-1.5 rounded-xl bg-washi border border-hairline font-jp text-xs font-semibold hover:border-accent">${b}</button>
+      `).join('');
+
+      const choicesBox = document.getElementById('ex-choices-box');
+      if (ex.choices && ex.choices.length) {
+        choicesBox.classList.remove('hidden');
+        document.getElementById('ex-choices-list').innerHTML = ex.choices.map(c => `
+          <button type="button" onclick="setChoice('${c.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl bg-washi border border-hairline font-jp text-xs hover:border-accent">${c}</button>
+        `).join('');
+      } else {
+        choicesBox.classList.add('hidden');
+      }
+    }
+
+    function prevExercise() {
+      currentExerciseIndex = (currentExerciseIndex - 1 + EXERCISES.length) % EXERCISES.length;
+      renderExercise();
+    }
+    function nextExercise() {
+      currentExerciseIndex = (currentExerciseIndex + 1) % EXERCISES.length;
+      renderExercise();
+    }
+    function toggleFurigana() {
+      state.showFurigana = !state.showFurigana;
+      saveState();
+      renderExercise();
+    }
+    function toggleRescueBlocks() {
+      const el = document.getElementById('rescue-blocks-container');
+      const hidden = el.classList.toggle('hidden');
+      document.getElementById('rescue-toggle-text').textContent = hidden ? 'Afficher les blocs de secours' : 'Masquer les blocs de secours';
+    }
+    function appendBlock(b) {
+      const inp = document.getElementById('jp-input');
+      inp.value += b;
+      inp.focus();
+    }
+    function setChoice(c) {
+      document.getElementById('jp-input').value = c;
+    }
+    function fillExpectedAnswer() {
+      document.getElementById('jp-input').value = EXERCISES[currentExerciseIndex].expected;
+    }
+    function clearExerciseInput() {
+      document.getElementById('jp-input').value = '';
+    }
+
+    function evaluateCurrentExercise() {
+      const ex = EXERCISES[currentExerciseIndex];
+      const val = document.getElementById('jp-input').value.trim();
+      if (!val) {
+        showToast('Écris une réponse ou choisis un bloc avant de corriger');
+        return;
+      }
+      const res = ex.check(val);
+      const pr = state.progress[ex.grammarId];
+      pr.attempts += 1;
+      pr.lastReviewed = new Date().toISOString().slice(0, 10);
+
+      const badge = document.getElementById('correction-summary-badge');
+      if (res.grammarOk && res.particleOk) {
+        pr.correct += 1;
+        pr.mastery = Math.min(100, pr.mastery + 30);
+        pr.intervalDays = Math.min(30, Math.round(pr.intervalDays * 2));
+        badge.textContent = 'Validé';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-accentSoft text-accent';
+      } else if (res.grammarOk) {
+        pr.mastery = Math.min(100, Math.max(pr.mastery + 10, 40));
+        badge.textContent = 'Particule à revoir';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amberSoft text-amber';
+      } else {
+        pr.mastery = Math.max(0, pr.mastery - 10);
+        pr.intervalDays = 1;
+        badge.textContent = 'À revoir';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-vermilionSoft text-vermilion';
+      }
+
+      res.tags.forEach(t => {
+        state.errorTags[t] = (state.errorTags[t] || 0) + 1;
+      });
+
+      const l1 = document.getElementById('layer-1');
+      l1.className = `rounded-2xl p-3.5 border text-xs leading-relaxed ${res.grammarOk ? 'bg-accentSoft/70 border-accent/25 text-ink' : 'bg-vermilionSoft/80 border-vermilion/25 text-ink'}`;
+      l1.innerHTML = `<strong>Couche 1 — Grammaire :</strong> ${res.grammarMsg}`;
+
+      const l2 = document.getElementById('layer-2');
+      l2.className = `rounded-2xl p-3.5 border text-xs leading-relaxed ${res.particleOk ? 'bg-accentSoft/70 border-accent/25 text-ink' : 'bg-amberSoft/80 border-amber/30 text-ink'}`;
+      l2.innerHTML = `<strong>Couche 2 — Particules :</strong> ${res.particleMsg}`;
+
+      const l3 = document.getElementById('layer-3');
+      l3.className = 'rounded-2xl p-3.5 border border-hairline bg-washi text-xs leading-relaxed text-ink';
+      l3.innerHTML = `<strong>Couche 3 — Style :</strong> ${res.styleMsg}`;
+
+      document.getElementById('error-tags-row').innerHTML = res.tags.length
+        ? res.tags.map(t => `<span class="px-2.5 py-1 rounded-full bg-vermilionSoft text-vermilion text-[11px] font-bold">#${t}</span>`).join('')
+        : `<span class="px-2.5 py-1 rounded-full bg-accentSoft text-accent text-[11px] font-bold">Aucune erreur enregistrée</span>`;
+
+      const avgMastery = Math.round(GRAMMAR_POINTS.reduce((a, g) => a + state.progress[g.id].mastery, 0) / GRAMMAR_POINTS.length);
+      const errRate = res.grammarOk && res.particleOk ? 12 : 28;
+      state.history.push({ label: `S${state.history.length + 1}`, mastery: avgMastery, retention: 100 - errRate, errorRate: errRate });
+      if (state.history.length > 8) state.history.shift();
+
+      saveState();
+      renderAllDynamic();
+      showToast('Progression & SRS mis à jour');
+    }
+
+    // =======================================================================
+    // 8. CALENDRIER JUILLET & STATS SVG
+    // =======================================================================
+    const MILESTONES = [
+      { period: 'Jan – Fév', title: 'Fondations N5', normal: '6 points N5 + particules は/が/に/で/を', busy: 'Rappels particules + 1 fiche / semaine' },
+      { period: 'Mars', title: 'Consolidation N5', normal: 'Écriture active N5 + 1er examen blanc N5', busy: 'Uniquement les tags fragiles N5' },
+      { period: 'Avril', title: 'Grammaire N4 (bloc 1)', normal: '〜たことがある, 〜たほうがいい, 〜ようになる', busy: '2 fiches N4 + rattrapage flash' },
+      { period: 'Mai', title: 'Grammaire N4 (bloc 2)', normal: '〜てしまう, 〜なければならない, 〜そうだ', busy: 'Révision SRS prioritaire' },
+      { period: 'Juin', title: 'Examens blancs mixtes', normal: '3 examens chronométrés + correction couches', busy: '1 mini-test / semaine' },
+      { period: 'Juillet', title: 'Jour J JLPT', normal: 'Zéro nouvelle règle, révision légère', busy: 'Sommeil & rappels courts' },
+    ];
+
+    function toggleBusyWeek(checked) {
+      state.busyWeek = checked;
+      saveState();
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      document.getElementById('busy-week-checkbox').checked = state.busyWeek;
+      document.getElementById('cal-subtitle').textContent = state.busyWeek
+        ? 'Mode semaine chargée • Charge réduite, 100% rappels SRS'
+        : 'Rythme normal • 5 nouveaux points / semaine';
+      document.getElementById('timeline-list').innerHTML = MILESTONES.map(m => `
+        <div class="bg-paper rounded-3xl p-5 border border-hairline shadow-sm space-y-1.5">
+          <span class="text-xs font-bold text-accent">${m.period}</span>
+          <h4 class="text-base font-extrabold text-ink">${m.title}</h4>
+          <p class="text-xs text-muted leading-relaxed">${state.busyWeek ? m.busy : m.normal}</p>
+        </div>
+      `).join('');
+    }
+
+    function buildSvgChart(keyA, labelA, colorA, keyB, labelB, colorB) {
+      const data = state.history;
+      const w = 360, h = 130, padX = 26, padY = 18;
+      const ptsA = data.map((d, i) => {
+        const x = padX + (i / Math.max(1, data.length - 1)) * (w - padX * 2);
+        const y = h - padY - (d[keyA] / 100) * (h - padY * 2);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+      const ptsB = keyB ? data.map((d, i) => {
+        const x = padX + (i / Math.max(1, data.length - 1)) * (w - padX * 2);
+        const y = h - padY - (d[keyB] / 100) * (h - padY * 2);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ') : '';
+
+      return `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-32">
+          <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="#E6E0D4" />
+          <polyline fill="none" stroke="${colorA}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${ptsA}" />
+          ${keyB ? `<polyline fill="none" stroke="${colorB}" stroke-width="2.5" stroke-dasharray="4 4" stroke-linecap="round" points="${ptsB}" />` : ''}
+        </svg>
+        <div class="flex items-center gap-4 text-xs text-muted">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:${colorA}"></span>${labelA}</span>
+          ${keyB ? `<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:${colorB}"></span>${labelB}</span>` : ''}
+        </div>
+      `;
+    }
+
+    function renderStats() {
+      const mSvg = buildSvgChart('mastery', 'Accomplissement (%)', 'var(--accent)', null, '', '');
+      const rSvg = buildSvgChart('retention', 'Rétention (%)', 'var(--accent)', 'errorRate', 'Taux d’erreur (%)', '#C84B31');
+      document.getElementById('home-mastery-chart').innerHTML = mSvg;
+      document.getElementById('stats-mastery-chart').innerHTML = mSvg;
+      document.getElementById('home-retention-chart').innerHTML = rSvg;
+      document.getElementById('stats-retention-chart').innerHTML = rSvg;
+
+      const entries = Object.entries(state.errorTags).sort((a, b) => b[1] - a[1]);
+      const container = document.getElementById('error-tags-list');
+      if (!entries.length) {
+        container.innerHTML = `<p class="text-xs text-muted">Aucune erreur enregistrée pour l’instant. Corrige un exercice pour alimenter ton profil.</p>`;
+        return;
+      }
+      const max = entries[0][1];
+      container.innerHTML = entries.map(([tag, count]) => `
+        <div class="rounded-2xl bg-washi p-3.5 border border-hairline space-y-1.5">
+          <div class="flex justify-between text-xs font-bold">
+            <span class="font-mono text-vermilion">#${tag}</span>
+            <span>${count} fois</span>
+          </div>
+          <div class="h-2 rounded-full bg-paper overflow-hidden">
+            <div class="h-full bg-vermilion" style="width:${Math.round((count / max) * 100)}%"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =======================================================================
+    // 9. SAUVEGARDE JSON, RÉINITIALISATION & PWA SNIPPETS
+    // =======================================================================
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kimiko-sensei-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Sauvegarde JSON exportée');
+    }
+
+    function importBackupJson(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          state = { ...defaultState(), ...parsed };
+          saveState();
+          applyAccentColor(state.accent);
+          renderAllDynamic();
+          showToast('Sauvegarde JSON restaurée');
+        } catch (e) {
+          showToast('Fichier JSON invalide');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetProgress() {
+      state = defaultState();
+      saveState();
+      applyAccentColor(state.accent);
+      renderAllDynamic();
+      showToast('Progression réinitialisée');
+    }
+
+    const PWA_MANIFEST = `{
+  "name": "KIMIKO SENSEI — JLPT N5 & N4",
+  "short_name": "KIMIKO SENSEI",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F6F3EC",
+  "theme_color": "#2E6F56",
+  "lang": "fr"
+}`;
+
+    const PWA_SW = `const CACHE = 'kimiko-sensei-v1';
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html'])));
+});
+self.addEventListener('fetch', e => {
+  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+});`;
+
+    function openPwaModal() {
+      document.getElementById('pwa-manifest-code').textContent = PWA_MANIFEST;
+      document.getElementById('pwa-sw-code').textContent = PWA_SW;
+      document.getElementById('pwa-modal').classList.remove('hidden');
+    }
+    function closePwaModal() {
+      document.getElementById('pwa-modal').classList.add('hidden');
+    }
+    function copySnippet(which) {
+      const txt = which === 'manifest' ? PWA_MANIFEST : PWA_SW;
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(`${which === 'manifest' ? 'manifest.json' : 'sw.js'} copié`);
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      let target = new Date(now.getFullYear(), 6, 4);
+      if (target < now) target = new Date(now.getFullYear() + 1, 6, 4);
+      const diff = Math.max(1, Math.ceil((target - now) / (1000 * 60 * 60 * 24)));
+      document.getElementById('header-countdown').textContent = diff;
+      document.getElementById('cal-days').textContent = diff;
+    }
+
+    function renderAllDynamic() {
+      renderSummaries();
+      renderCurriculum();
+      renderCalendar();
+      renderStats();
+      renderExercise();
+    }
+
+    // Initialisation
+    applyAccentColor(state.accent);
+    updateCountdown();
+    switchTab('home');
+    renderAllDynamic();
+  </script>
+</body>
+</html>
